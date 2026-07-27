@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile | MockMaster AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+    <!-- Image Cropper CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <style>
+        .profile-card {
+            max-width: 500px;
+            margin: 100px auto;
+            background: var(--bg-primary);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h2 { font-weight: 800; color: var(--text-primary); }
+        .header p { color: var(--text-tertiary); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card animate-in">
+            <div class="header">
+                <h2>Almost There!</h2>
+                <p>We've linked your Google account. Now, please provide your academic details to personalize your mock interview experience.</p>
+            </div>
+            
+            <form action="/complete-profile" method="POST" enctype="multipart/form-data">
+                <!-- Profile Image Upload -->
+                <div class="mb-4 text-center">
+                    <label class="form-label d-block mb-3" style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">PROFILE PHOTO</label>
+                    <div class="position-relative d-inline-block">
+                        <img id="avatar-preview" src="https://ui-avatars.com/api/?name={{ current_user.full_name }}&background=2a2a2a&color=fff&size=128" 
+                             style="width: 120px; height: 120px; border-radius:8px; object-fit: cover; border: 4px solid var(--border-light); box-shadow: var(--shadow-md);">
+                        <label for="avatar-input" class="position-absolute bottom-0 end-0" 
+                               style="background: var(--primary); color: white; width: 34px; height: 34px; border-radius:8px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid var(--bg-primary); transition: all 0.2s;">
+                            <i class="fas fa-camera" style="font-size: 0.9rem;"></i>
+                        </label>
+                        <input type="file" id="avatar-input" name="avatar" accept="image/*" class="d-none" onchange="previewImage(this)">
+                    </div>
+                    <p class="mt-2" style="font-size: 0.75rem; color: var(--text-tertiary);">Click the camera icon to upload</p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">UNIVERSITY ROLL NO. (URN)</label>
+                    <input type="text" name="urn" class="form-control" placeholder="e.g. 210101010" required 
+                           style="border: 2px solid var(--border-light); border-radius: 12px; padding: 12px; background: var(--bg-secondary); color: var(--text-primary);">
+                </div>
+
+                <div class="row mb-4 g-3">
+                    <div class="col-6">
+                        <label class="form-label" style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">SEMESTER</label>
+                        <select name="semester" class="form-select" required
+                                style="border: 2px solid var(--border-light); border-radius: 12px; padding: 12px; background: var(--bg-secondary); color: var(--text-primary);">
+                            <option value="1">Sem 1</option><option value="2">Sem 2</option><option value="3">Sem 3</option>
+                            <option value="4">Sem 4</option><option value="5">Sem 5</option><option value="6">Sem 6</option>
+                            <option value="7">Sem 7</option><option value="8">Sem 8</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label" style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">SECTION</label>
+                        <select name="class_section" class="form-select" required
+                                style="border: 2px solid var(--border-light); border-radius: 12px; padding: 12px; background: var(--bg-secondary); color: var(--text-primary);">
+                            <option value="A">Sec A</option><option value="B">Sec B</option><option value="C">Sec C</option>
+                            <option value="D">Sec D</option><option value="E">Sec E</option><option value="F">Sec F</option>
+                            <option value="G">Sec G</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" style="font-weight:600;font-size:0.85rem;color:var(--text-secondary);">GRADUATION BATCH</label>
+                    <input type="text" name="batch_year" class="form-control" value="2026"
+                           style="border: 2px solid var(--border-light); border-radius: 12px; padding: 12px; background: var(--bg-secondary); color: var(--text-primary);">
+                </div>
+
+                <button type="submit" class="btn-primary-glow w-100" style="padding: 14px;">
+                    <i class="fas fa-check-circle me-2"></i> Complete Profile & Start Practice
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Cropper Modal -->
+    <div id="cropper-modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="max-width: 450px; width: 90%; background: var(--bg-primary); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xl);">
+            <h5 style="margin: 0; color: var(--text-primary); font-weight: 700; display: flex; align-items: center; gap: 8px;"><i class="fas fa-crop-alt" style="color: var(--primary);"></i> Crop Profile Picture</h5>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-tertiary);">Adjust and center your photo to fit the circular profile frame perfectly.</p>
+            <div style="width: 100%; max-height: 250px; background: #0f172a; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <img id="cropper-image" style="max-width: 100%; max-height: 250px; display: block;">
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px;">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="cropper-cancel-btn" style="padding: 8px 16px; border-radius: 10px;">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm btn-primary-glow" id="cropper-save-btn" style="padding: 8px 16px; border-radius: 10px; background: var(--primary); border: none; color: white;"><i class="fas fa-check"></i> Crop & Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set theme
+        const savedTheme = localStorage.getItem('mockmaster-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        let cropperInstance = null;
+        let croppedBlob = null;
+
+        const cropperModalOverlay = document.getElementById('cropper-modal-overlay');
+        const cropperImage = document.getElementById('cropper-image');
+        const cropperCancelBtn = document.getElementById('cropper-cancel-btn');
+        const cropperSaveBtn = document.getElementById('cropper-save-btn');
+        const avatarInput = document.getElementById('avatar-input');
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Re-initialize Cropper instance inside onload event
+                    cropperImage.onload = function() {
+                        if (cropperInstance) {
+                            cropperInstance.destroy();
+                        }
+                        cropperInstance = new Cropper(cropperImage, {
+                            aspectRatio: 1, // locked circle
+                            viewMode: 1,
+                            dragMode: 'move',
+                            autoCropArea: 1.0,
+                            restore: false,
+                            guides: true,
+                            center: true,
+                            highlight: false,
+                            cropBoxMovable: true,
+                            cropBoxResizable: true,
+                            toggleDragModeOnDblclick: false,
+                        });
+                        // Clear onload to prevent recursive loops if src is updated
+                        cropperImage.onload = null;
+                    };
+
+                    // Set cropper image source
+                    cropperImage.src = e.target.result;
+                    
+                    // Show modal
+                    cropperModalOverlay.style.display = 'flex';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Cancel Cropper
+        cropperCancelBtn.addEventListener('click', () => {
+            cropperModalOverlay.style.display = 'none';
+            if (cropperInstance) {
+                cropperInstance.destroy();
+                cropperInstance = null;
+            }
+            avatarInput.value = ''; // Reset file input
+        });
+
+        // Save Cropper and convert
+        cropperSaveBtn.addEventListener('click', () => {
+            if (!cropperInstance) return;
+
+            const canvas = cropperInstance.getCroppedCanvas({
+                width: 250,
+                height: 250
+            });
+
+            canvas.toBlob((blob) => {
+                if (!blob) return;
+                
+                croppedBlob = blob;
+                // Update frontend preview display
+                document.getElementById('avatar-preview').src = canvas.toDataURL('image/jpeg');
+                
+                // Close crop modal
+                cropperModalOverlay.style.display = 'none';
+                cropperInstance.destroy();
+                cropperInstance = null;
+            }, 'image/jpeg');
+        });
+
+        // Intercept form submit to inject cropped blob file
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (croppedBlob) {
+                // Assign blob to the actual file input using DataTransfer
+                const file = new File([croppedBlob], "avatar.jpg", { type: "image/jpeg" });
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                avatarInput.files = dataTransfer.files;
+            }
+        });
+    </script>
+</body>
+</html>

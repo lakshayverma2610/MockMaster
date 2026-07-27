@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout Learning | MockMaster AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+    <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            font-size: 2rem !important;
+            font-weight: 700 !important;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.03em !important;
+            margin-bottom: 4px !important;
+        }
+
+        .header-section p {
+            font-size: 0.85rem !important;
+            color: var(--text-tertiary) !important;
+            font-weight: 400 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            gap: 24px;
+        }
+
+        .room-card {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-light) !important;
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 240px;
+            box-shadow: none !important;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px) !important;
+            background: var(--bg-card) !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+            border-color: var(--border-light) !important;
+        }
+
+        .room-topic {
+            font-family: var(--font-accent);
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .room-meta {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .participant-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .btn-launch {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn-launch:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        /* Modal Styling */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            padding: 40px;
+            border-radius: var(--radius-2xl);
+            width: 500px;
+            max-width: 90vw;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .select-group {
+            margin-top: 24px;
+        }
+        .select-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            margin-top: 10px;
+            font-size: 0.95rem;
+            min-height: 44px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="{{ url_for('index') }}" class="sidebar-logo">
+        <i class="fas fa-robot"></i> Mock Master
+      </a>
+    </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="{{ url_for('interview') }}" class="sidebar-nav-item"><i class="fas fa-microphone"></i> Interview Practice</a>
+      <a href="/interview_assignment" class="sidebar-nav-item"><i class="fas fa-file-signature"></i> Interview Assignment</a>
+      <a href="/study-materials" class="sidebar-nav-item"><i class="fas fa-book"></i> Study Materials</a>
+
+            <a href="{{ url_for('breakout_dashboard') }}" class="sidebar-nav-item active"><i class="fas fa-users"></i> Breakout Learning</a>
+      <a href="{{ url_for('my_breakout_reports') }}" class="sidebar-nav-item"><i class="fas fa-chart-bar"></i> Breakout Reports</a>
+            <a href="{{ url_for('interview_stats') }}" class="sidebar-nav-item"><i class="fas fa-chart-bar"></i> Interview Stats</a>
+            <a href="{{ url_for('settings') }}" class="sidebar-nav-item"><i class="fas fa-cog"></i> Settings</a>
+            {% if current_user.role == 'admin' %}
+            <div style="height:1px;background:#222;margin:8px 0;"></div>
+            <a href="{{ url_for('admin') }}" class="sidebar-nav-item" style="color:var(--warning);font-weight:700;"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-user" style="padding: 1.5rem;">
+            <a href="{{ url_for('logout') }}" class="btn-primary-glow w-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="d-flex align-items-center gap-3">
+                <button id="sidebar-toggle" class="sidebar-hamburger" aria-label="Toggle sidebar">
+                  <i class="fas fa-bars"></i>
+                </button>
+                <h4 style="margin-bottom: 0;"><i class="fas fa-users"></i>Breakout Learning</h4>
+            </div>
+            <div class="top-bar-actions" style="display:flex; align-items:center; gap:8px;">
+        <button class="btn-icon notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        
+                <!-- Profile dropdown wrapper -->
+                <div style="position:relative;" id="profile-wrapper">
+                  
+                  <div id="user-avatar-top" onclick="toggleProfile(event)"
+               style="width:36px;height:36px;border-radius:8px;cursor:pointer;background:var(--bg-secondary);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--text-primary);letter-spacing:0.03em;user-select:none;flex-shrink:0;overflow:hidden;">
+            {% if current_user.avatar_url %}
+              <img src="{{ current_user.avatar_url }}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
+            {% else %}
+              {% set initials = (current_user.full_name or 'U').split(' ')|map('first')|join('')|upper|truncate(2, true, '') %}
+              {{ initials }}
+            {% endif %}
+          </div>
+                  <div id="profile-dropdown" style="display:none;position:absolute;top:44px;right:0;width:220px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:1000;overflow:hidden;">
+                    <div style="padding:14px 16px;border-bottom:1px solid var(--border-light);">
+                      <div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">{{ current_user.full_name or current_user.username }}</div>
+                      <div style="font-size:0.75rem;color:var(--text-tertiary);margin-top:2px;">{{ current_user.role | capitalize }}</div>
+                    </div>
+                    <div style="padding:6px;">
+                      <a href="/settings" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--text-secondary);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                        <i class="fas fa-gear" style="width:14px;opacity:0.7;"></i> Settings
+                      </a>
+                      {% if current_user.role == 'admin' %}
+                      <a href="/admin" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--warning);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                        <i class="fas fa-shield-halved" style="width:14px;opacity:0.7;"></i> Admin Panel
+                      </a>
+                      {% endif %}
+                      <a href="/logout" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:#ef4444;transition:background 0.12s;" onmouseover="this.style.background='rgba(239,68,68,0.08)'" onmouseout="this.style.background='none'">
+                        <i class="fas fa-arrow-right-from-bracket" style="width:14px;"></i> Sign out
+                      </a>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-section">
+            <div>
+                <h1>Breakout Rooms</h1>
+                <p class="text-secondary">Join a collaborative small-group discussion moderated by AI.</p>
+            </div>
+            <button class="btn-launch" style="background: var(--primary); color: #111111;" onclick="showModal()">
+                <i class="fas fa-plus"></i> Start New Session
+            </button>
+        </div>
+
+        <div id="rooms-grid" class="rooms-grid">
+            <!-- Rooms loaded via JS -->
+            <div class="text-center p-5 w-100">
+                <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+                <p class="mt-3">Syncing active sessions...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2 style="margin-bottom: 8px">Launch Session</h2>
+            <p class="text-secondary">Select a course topic to begin a peer-to-peer breakout session.</p>
+            
+            <div class="select-group">
+                <label style="font-weight: 600; font-size: 0.9rem">Select Subject</label>
+                <select id="subject-select">
+                    <option value="" disabled selected>Loading available subjects...</option>
+                </select>
+            </div>
+
+            <div class="select-group" style="margin-top: 20px;">
+                <label style="font-weight: 600; font-size: 0.9rem">Invite Peers (Your Section)</label>
+                <div id="peers-list" style="margin-top: 10px; max-height: 150px; overflow-y: auto; background: var(--bg-tertiary); padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+                    <div style="color: var(--text-tertiary); font-size: 0.9rem;">Loading peers...</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 40px;">
+                <button class="btn-launch" style="flex: 1; justify-content: center; color:var(--text-primary); background: var(--primary);" onclick="createRoom()">Start Session</button>
+                <button class="btn-launch" style="background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-light);" onclick="hideModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadRooms() {
+            const resp = await fetch('/api/breakout/rooms', { credentials: 'same-origin' });
+            const rooms = await resp.json();
+            const grid = document.getElementById('rooms-grid');
+            
+            if (rooms.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; background: var(--bg-secondary); border-radius: 20px; border: 2px dashed var(--border-light)">
+                        <i class="fas fa-users-slash fa-3x text-tertiary mb-3"></i>
+                        <h4 class="text-secondary">No active sessions right now</h4>
+                        <p class="text-tertiary">Start a new one to invite your peers!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = rooms.map(r => `
+                <div class="room-card" onclick="window.location.href='/breakout-room/${r.room_id}'">
+                    <div>
+                        <div class="room-topic">${r.topic}</div>
+                        <div class="room-meta">
+                            <span><i class="far fa-clock"></i> Started ${r.created_at}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="participant-badge"><i class="fas fa-users"></i> ${r.participant_count} Active</div>
+                        <i class="fas fa-arrow-right text-primary"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadSetupData() {
+            const resp = await fetch('/api/breakout/setup-data?t=' + new Date().getTime(), { credentials: 'same-origin' });
+            const data = await resp.json();
+            
+            const subjectSelect = document.getElementById('subject-select');
+            if (data.subjects.length === 0) {
+                subjectSelect.innerHTML = '<option disabled>No subjects assigned to your semester yet.</option>';
+            } else {
+                subjectSelect.innerHTML = data.subjects.map(s => 
+                    `<option value="${s.id}">${s.name}</option>`
+                ).join('');
+            }
+
+            const peersList = document.getElementById('peers-list');
+            if (data.peers.length === 0) {
+                peersList.innerHTML = '<div style="color: var(--text-tertiary); font-size: 0.9rem;">No peers found in your section.</div>';
+            } else {
+                peersList.innerHTML = data.peers.map(p => `
+                    <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; color: var(--text-secondary); font-size: 0.95rem;">
+                        <input type="checkbox" name="invited_peers" value="${p.id}" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                        ${p.name}
+                    </label>
+                `).join('');
+            }
+        }
+
+        function showModal() {
+            document.getElementById('create-modal').style.display = 'flex';
+            loadSetupData();
+        }
+
+        function hideModal() {
+            document.getElementById('create-modal').style.display = 'none';
+        }
+
+        async function createRoom() {
+            const subjectId = document.getElementById('subject-select').value;
+            const peerCheckboxes = document.querySelectorAll('input[name="invited_peers"]:checked');
+            const invitedPeers = Array.from(peerCheckboxes).map(cb => parseInt(cb.value));
+
+            const btn = document.querySelector('.btn-launch');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting...';
+            btn.style.pointerEvents = 'none';
+
+            const resp = await fetch('/api/breakout/create', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({subject_id: subjectId, invited_peers: invitedPeers})
+            });
+            const data = await resp.json();
+            window.location.href = `/breakout-room/${data.room_id}`;
+        }
+
+
+        loadRooms();
+        setInterval(loadRooms, 10000);
+    </script>
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+</body>
+</html>

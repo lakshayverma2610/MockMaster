@@ -1,0 +1,17 @@
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50050
+  use_external_ip: false
+  enable_loopback_candidate: true
+
+turn:
+  enabled: false
+
+keys:
+  mockmaster_key: "mockmaster_secret_key_32_chars_long_!!_2026"
+logging:
+  level: info

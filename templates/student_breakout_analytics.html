@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Breakout Reports | MockMaster AI</title>
+  <meta name="description" content="View your AI-generated performance reports from all past breakout learning sessions.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+  <style>
+    /* ── Session Cards ─────────────────────────────────── */
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .session-card {
+      background: var(--bg-card) !important;
+      border: 1px solid var(--border-light) !important;
+      border-radius: 12px;
+      padding: 22px 20px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+      position: relative;
+      overflow: hidden;
+      box-shadow: none !important;
+    }
+    .session-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+      background: var(--bg-card) !important;
+      border-color: var(--border-light) !important;
+    }
+
+    .session-topic {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .session-meta {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+    .session-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .score-chip.high   { background: rgba(255,255,255,0.08); color:var(--text-primary); border: 1px solid rgba(255,255,255,0.2); }
+    .score-chip.mid    { background: rgba(255,255,255,0.08); color: #a2a7b1; border: 1px solid rgba(255,255,255,0.2); }
+    .score-chip.low    { background: rgba(255,255,255,0.05); color: #777777; border: 1px solid rgba(255,255,255,0.1); }
+    .score-chip.pending{ background: rgba(148,163,184,0.12); color: var(--text-tertiary); border: 1px solid var(--border-light); }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color:var(--text-primary);
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 14px;
+      transition: background 0.15s;
+    }
+    .view-btn:hover { background: rgba(255,255,255,0.2); color:var(--text-primary); }
+
+    /* ── Report Modal ─────────────────────────────────── */
+    .report-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .report-modal-overlay.open { display: flex; }
+
+    .report-modal {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+      animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .modal-close-btn:hover { background: var(--border-light); }
+
+    .modal-score-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+    .modal-score-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--accent-on);
+      font-weight: 800;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .modal-score-circle span { font-size: 0.65rem; font-weight: 500; opacity: 0.85; margin-top: -2px; }
+
+    .modal-section { margin-bottom: 28px; }
+    .modal-section h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color:var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .theme-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin: 4px;
+      color: var(--text-primary);
+    }
+
+    .bloom-row { margin-bottom: 12px; }
+    .bloom-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .bloom-bar-bg {
+      height: 8px;
+      background: var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bloom-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    .participation-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+      gap: 12px;
+    }
+    .participation-row:last-child { border-bottom: none; }
+    .participation-name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+    .participation-note { font-size: 0.8rem; color: var(--text-tertiary); text-align: right; max-width: 55%; }
+
+    /* ── Empty / Loading states ───────────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-tertiary);
+    }
+    .empty-state i { font-size: 3.5rem; margin-bottom: 20px; opacity: 0.3; }
+    .empty-state h4 { color: var(--text-secondary); margin-bottom: 8px; }
+
+    .spinner-ring {
+      width: 20px; height: 20px;
+      border: 3px solid var(--accent);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-loading {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="{{ url_for('index') }}" class="sidebar-logo">
+        <i class="fas fa-robot"></i> Mock Master
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('dashboard') }}" class="sidebar-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="{{ url_for('interview') }}" class="sidebar-nav-item"><i class="fas fa-microphone"></i> Interview Practice</a>
+      <a href="/interview_assignment" class="sidebar-nav-item"><i class="fas fa-file-signature"></i> Interview Assignment</a>
+      <a href="/study-materials" class="sidebar-nav-item"><i class="fas fa-book"></i> Study Materials</a>
+
+      <a href="{{ url_for('breakout_dashboard') }}" class="sidebar-nav-item"><i class="fas fa-users"></i> Breakout Learning</a>
+      <a href="{{ url_for('my_breakout_reports') }}" class="sidebar-nav-item active"><i class="fas fa-chart-bar"></i> Breakout Reports</a>
+      <a href="{{ url_for('interview_stats') }}" class="sidebar-nav-item"><i class="fas fa-poll"></i> Interview Stats</a>
+      <a href="{{ url_for('settings') }}" class="sidebar-nav-item"><i class="fas fa-cog"></i> Settings</a>
+      {% if current_user.role == 'admin' %}
+      <div style="height:1px;background:#222;margin:8px 0;"></div>
+      <a href="{{ url_for('admin') }}" class="sidebar-nav-item" style="color:var(--warning);font-weight:700;"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-user" style="padding: 1.5rem;">
+      <a href="{{ url_for('logout') }}" class="btn-primary-glow w-100 d-flex align-items-center justify-content-center gap-2"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebar-toggle" class="sidebar-hamburger" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h4 style="margin-bottom: 0;"><i class="fas fa-chart-bar"></i>Breakout Reports</h4>
+      </div>
+      <div class="top-bar-actions" style="display:flex; align-items:center; gap:8px;">
+        <button class="btn-icon notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <!-- Profile dropdown wrapper -->
+        <div style="position:relative;" id="profile-wrapper">
+          
+          <div id="user-avatar-top" onclick="toggleProfile(event)"
+               style="width:36px;height:36px;border-radius:8px;cursor:pointer;background:var(--bg-secondary);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--text-primary);letter-spacing:0.03em;user-select:none;flex-shrink:0;overflow:hidden;">
+            {% if current_user.avatar_url %}
+              <img src="{{ current_user.avatar_url }}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
+            {% else %}
+              {% set initials = (current_user.full_name or 'U').split(' ')|map('first')|join('')|upper|truncate(2, true, '') %}
+              {{ initials }}
+            {% endif %}
+          </div>
+          <div id="profile-dropdown" style="display:none;position:absolute;top:44px;right:0;width:220px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:1000;overflow:hidden;">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border-light);">
+              <div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">{{ current_user.full_name or current_user.username }}</div>
+              <div style="font-size:0.75rem;color:var(--text-tertiary);margin-top:2px;">{{ current_user.role | capitalize }}</div>
+            </div>
+            <div style="padding:6px;">
+              <a href="/settings" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--text-secondary);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-gear" style="width:14px;opacity:0.7;"></i> Settings
+              </a>
+              {% if current_user.role == 'admin' %}
+              <a href="/admin" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--warning);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-shield-halved" style="width:14px;opacity:0.7;"></i> Admin Panel
+              </a>
+              {% endif %}
+              <a href="/logout" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:#ef4444;transition:background 0.12s;" onmouseover="this.style.background='rgba(239,68,68,0.08)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-arrow-right-from-bracket" style="width:14px;"></i> Sign out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- CLOSED top-bar -->
+
+    <!-- Banner -->
+    <div class="welcome-banner">
+      <h3 id="welcome-text">Your AI Breakout Reports</h3>
+      <p id="class-update-text">Select any past session to view a detailed AI analysis of your participation and learning.</p>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-grid" id="stats-grid" style="display:none;">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="stat-value" id="stat-sessions">0</div>
+        <div class="stat-label">Sessions Attended</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-value" id="stat-avg-score">--</div>
+        <div class="stat-label">Avg. Session Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+        <div class="stat-value" id="stat-best-score">--</div>
+        <div class="stat-label">Best Session Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-robot"></i></div>
+        <div class="stat-value" id="stat-reports">0</div>
+        <div class="stat-label">AI Reports Available</div>
+      </div>
+    </div>
+
+    <!-- Sessions Grid -->
+    <div id="sessions-container">
+      <div class="empty-state">
+        <div class="spinner-ring mb-3"></div>
+        <p>Loading your sessions...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Detail Modal -->
+  <div class="report-modal-overlay" id="report-modal-overlay" onclick="closeModal(event)">
+    <div class="report-modal" id="report-modal">
+      <button class="modal-close-btn" onclick="closeReportModal()"><i class="fas fa-times"></i></button>
+      <div id="modal-content">
+        <div class="modal-loading">
+          <div class="spinner-ring mb-3"></div>
+          <p>Loading AI report...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', path='js/main.js') }}"></script>
+  <script>
+    async function loadSessions() {
+      try {
+        const resp = await fetch('/api/breakout/my-sessions', { credentials: 'same-origin' });
+        if (!resp.ok) {
+          showEmpty('Could not load your sessions. Please try refreshing.');
+          return;
+        }
+        const sessions = await resp.json();
+
+        if (sessions.length === 0) {
+          showEmpty("You haven't completed any breakout sessions yet.<br>Join a session from the <a href='/breakout-dashboard'>Breakout Learning</a> page!");
+          return;
+        }
+
+        // Compute summary stats
+        const withReports = sessions.filter(s => s.has_report && s.overall_score !== null);
+        const scores = withReports.map(s => s.overall_score);
+        const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+        const bestScore = scores.length ? Math.max(...scores) : null;
+
+        document.getElementById('stats-grid').style.display = '';
+        document.getElementById('stat-sessions').innerText = sessions.length;
+        document.getElementById('stat-avg-score').innerText = avgScore !== null ? `${avgScore}%` : '--';
+        document.getElementById('stat-best-score').innerText = bestScore !== null ? `${bestScore}%` : '--';
+        document.getElementById('stat-reports').innerText = withReports.length;
+
+        // Render cards
+        const grid = document.createElement('div');
+        grid.className = 'sessions-grid';
+        grid.innerHTML = sessions.map(s => {
+          const chipClass = !s.has_report ? 'pending' : s.overall_score >= 75 ? 'high' : s.overall_score >= 50 ? 'mid' : 'low';
+          const chipIcon = !s.has_report ? 'fa-clock' : s.overall_score >= 75 ? 'fa-check-circle' : s.overall_score >= 50 ? 'fa-exclamation-circle' : 'fa-times-circle';
+          const chipText = !s.has_report ? 'Pending' : `${s.overall_score}%`;
+
+          return `
+            <div class="session-card" onclick="openReport('${s.room_id}', '${s.topic}', '${s.date}')">
+              <div class="session-topic">${s.topic}</div>
+              <div class="session-meta"><i class="far fa-calendar-alt me-1"></i>${s.date}</div>
+              <div class="session-footer">
+                <span class="score-chip ${chipClass}">
+                  <i class="fas ${chipIcon}"></i>${chipText}
+                </span>
+                ${s.has_report
+                  ? `<button class="view-btn"><i class="fas fa-chart-line"></i> View Report</button>`
+                  : `<span style="font-size:0.78rem;color:var(--text-tertiary)">Report pending</span>`
+                }
+              </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('sessions-container').innerHTML = '';
+        document.getElementById('sessions-container').appendChild(grid);
+      } catch (err) {
+        showEmpty('An error occurred. Please refresh the page.');
+        console.error(err);
+      }
+    }
+
+    function showEmpty(msg) {
+      document.getElementById('sessions-container').innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-folder-open"></i>
+          <h4>No Sessions Found</h4>
+          <p>${msg}</p>
+        </div>`;
+    }
+
+    async function openReport(roomId, topic, date) {
+      const overlay = document.getElementById('report-modal-overlay');
+      const content = document.getElementById('modal-content');
+      overlay.classList.add('open');
+
+      content.innerHTML = `<div class="modal-loading"><div class="spinner-ring mb-3"></div><p>Loading AI report...</p></div>`;
+
+      try {
+        const resp = await fetch(`/api/breakout/evaluation/${roomId}`);
+        if (!resp.ok) {
+          content.innerHTML = `
+            <div class="modal-loading">
+              <i class="fas fa-hourglass-half fa-2x mb-3" style="color:var(--text-tertiary)"></i>
+              <p style="color:var(--text-secondary)">AI report is not ready yet for this session.<br>Please check back in a few minutes.</p>
+            </div>`;
+          return;
+        }
+
+        const data = await resp.json();
+        const score = data.overall_score ?? 0;
+        const themes = Array.isArray(data.key_themes) ? data.key_themes : [];
+        const bloom = data.bloom_analysis || {};
+        const participation = data.student_participation || {};
+
+        content.innerHTML = `
+          <h2 style="margin:0 0 6px; font-size:1.3rem; padding-right:40px;">${topic}</h2>
+          <p style="font-size:0.8rem; color:var(--text-tertiary); margin-bottom:20px;"><i class="far fa-calendar-alt me-1"></i>${date}</p>
+
+          <div class="modal-score-banner">
+            <div class="modal-score-circle">${score}<span>Score</span></div>
+            <div>
+              <div style="font-weight:700; font-size:1rem; color:var(--text-primary);">${score >= 75 ? 'Great session!' : score >= 50 ? 'Good effort!' : 'Keep practicing!'}</div>
+              <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">${score >= 75 ? 'Your group had excellent engagement and depth.' : score >= 50 ? 'Solid discussion with room for deeper analysis.' : 'Try to engage more actively in upcoming sessions.'}</div>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <h4><i class="fas fa-brain me-2"></i>AI Summary</h4>
+            <p style="color:var(--text-secondary); line-height:1.7; font-size:0.9rem;">${data.instructor_summary || 'No summary available.'}</p>
+          </div>
+
+          ${themes.length ? `
+          <div class="modal-section">
+            <h4><i class="fas fa-tags me-2"></i>Key Themes Covered</h4>
+            <div>${themes.map(t => `<span class="theme-pill">${t}</span>`).join('')}</div>
+          </div>` : ''}
+
+          ${Object.keys(bloom).length ? `
+          <div class="modal-section">
+            <h4><i class="fas fa-layer-group me-2"></i>Bloom's Taxonomy Breakdown</h4>
+            ${Object.entries(bloom).map(([level, val]) => `
+              <div class="bloom-row">
+                <div class="bloom-label-row"><span>${level}</span><span>${val}%</span></div>
+                <div class="bloom-bar-bg"><div class="bloom-bar-fill" style="width:${val}%"></div></div>
+              </div>`).join('')}
+          </div>` : ''}
+
+          ${Object.keys(participation).length ? `
+          <div class="modal-section">
+            <h4><i class="fas fa-users me-2"></i>Participant Notes</h4>
+            ${Object.entries(participation).map(([name, pData]) => {
+              const note = typeof pData === 'string' ? pData : (pData.note || 'No note');
+              const displayName = typeof pData === 'string' ? name : (pData.full_name || name);
+              return `<div class="participation-row">
+                <div class="participation-name">${displayName}</div>
+                <div class="participation-note">${note}</div>
+              </div>`;
+            }).join('')}
+          </div>` : ''}
+
+          <div style="margin-top:12px;">
+            <a href="/breakout-analytics/${roomId}" target="_blank" class="btn-primary-glow d-inline-flex align-items-center gap-2" style="text-decoration:none; padding:10px 20px; border-radius:12px;">
+              <i class="fas fa-external-link-alt"></i> Open Full Report
+            </a>
+          </div>`;
+
+      } catch (err) {
+        content.innerHTML = `<div class="modal-loading"><p style="color:var(--text-tertiary)">Error loading report. Please try again.</p></div>`;
+        console.error(err);
+      }
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal-overlay').classList.remove('open');
+    }
+    function closeModal(e) {
+      if (e.target === document.getElementById('report-modal-overlay')) closeReportModal();
+    }
+
+    loadSessions();
+  </script>
+</body>
+</html>

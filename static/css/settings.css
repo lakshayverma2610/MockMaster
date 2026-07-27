@@ -1,0 +1,456 @@
+/* ============================================
+   MockMaster AI — Settings Page Styles
+   ============================================ */
+
+.settings-page {
+  max-width: 900px;
+  width: 100%;
+  margin: 0;
+}
+
+/* ---- Settings Card ---- */
+.settings-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-base);
+}
+
+.settings-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.settings-card-header i {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-card-header h5 {
+  margin-bottom: 2px;
+}
+
+.settings-card-header p {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  margin-bottom: 0;
+}
+
+/* ---- Profile Hero ---- */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ---- Avatar with hover edit ---- */
+.avatar-edit-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  cursor: pointer;
+}
+
+.avatar-edit-wrapper .current-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+  display: block;
+  transition: filter 0.15s;
+}
+
+.avatar-edit-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+
+.avatar-edit-overlay i {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.avatar-edit-wrapper:hover .avatar-edit-overlay { opacity: 1; }
+.avatar-edit-wrapper:hover .current-avatar { filter: brightness(0.65); }
+
+/* ---- Profile Info Block ---- */
+.profile-info-block { flex: 1; }
+
+.profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.profile-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+
+.profile-meta-row i {
+  width: 12px;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+  font-size: 0.72rem;
+}
+
+/* The img inside avatar-edit-wrapper fills the wrapper — wrapper controls shape */
+.avatar-edit-wrapper img,
+.current-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px !important;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+  display: block;
+}
+
+.avatar-info h6 {
+  margin-bottom: 4px;
+}
+
+.avatar-info p {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-sm);
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.avatar-option {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.12s;
+  opacity: 0.7;
+}
+
+.avatar-option:hover {
+  opacity: 1;
+  transform: none;
+  border-color: var(--text-tertiary);
+}
+
+.avatar-option.selected {
+  border-color: var(--text-primary);
+  opacity: 1;
+  box-shadow: none;
+}
+
+/* ---- Profile Form ---- */
+.settings-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.settings-form .form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.settings-form textarea.form-control-custom {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ---- Appearance Section ---- */
+.theme-options {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.theme-option {
+  flex: 1;
+  padding: var(--space-lg);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.theme-option:hover {
+  border-color: var(--border-primary);
+}
+
+.theme-option.active {
+  border-color: var(--primary);
+  background: var(--primary-lightest);
+}
+
+.theme-option .theme-preview {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  margin: 0 auto var(--space-sm);
+  border: 2px solid var(--border-light);
+}
+
+.theme-preview.light { background: var(--md-on-surface); }
+.theme-preview.dark { background: #0F172A; }
+.theme-preview.system {
+  background: linear-gradient(135deg, var(--md-on-surface) 50%, #0F172A 50%);
+}
+
+.theme-option .label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+/* ---- Accent Colors ---- */
+.accent-colors {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.accent-color {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.12s;
+}
+
+.accent-color:hover {
+  transform: none;
+  border-color: var(--text-tertiary);
+}
+
+.accent-color.active {
+  border-color: var(--text-primary);
+  box-shadow: none;
+}
+
+/* ---- Preference Toggles ---- */
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pref-row:last-child {
+  border-bottom: none;
+}
+
+.pref-info .label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.pref-info .desc {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+/* ---- Danger Zone ---- */
+.danger-card {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.danger-card .settings-card-header i {
+  background: var(--error-light);
+  color: var(--error);
+}
+
+.btn-danger-outline {
+  padding: 10px 24px;
+  background: transparent;
+  color: var(--error);
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-danger-outline:hover {
+  background: var(--error);
+  color: var(--text-inverse);
+  border-color: var(--error);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* ---- Save Button ---- */
+.settings-save-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-light);
+  margin-top: var(--space-xl);
+}
+
+/* ---- Settings Responsive ---- */
+@media (max-width: 767.98px) {
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-avatar-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .theme-options {
+    flex-direction: column;
+  }
+
+  .avatar-grid {
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+  }
+}
+
+/* ---- Settings Modal ---- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-2xl);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.settings-modal.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.settings-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  line-height: 1;
+}
+
+.settings-modal-close:hover {
+  background: var(--error-light);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.settings-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin: 0 auto var(--space-lg);
+}
+
+.settings-modal .form-group {
+  text-align: left;
+}
+
+.settings-modal .form-group label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.btn-danger-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+

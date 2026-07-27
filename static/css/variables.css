@@ -1,0 +1,535 @@
+/* ============================================
+   MockMaster AI — ChatGPT-style Dark Theme
+   ============================================ */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Accent (pure white, like ChatGPT) ── */
+  --md-primary: #ffffff;
+  --md-on-primary: #212121;
+  --md-primary-container: rgba(255, 255, 255, 0.08);
+  --md-on-primary-container: #ffffff;
+  --md-primary-hover: #ffffff;
+  --md-primary-fixed: rgba(255, 255, 255, 0.12);
+  --md-primary-fixed-dim: rgba(255, 255, 255, 0.06);
+  --md-inverse-primary: #212121;
+
+  /* ── Secondary (neutral grey) ── */
+  --md-secondary: #d8dce2;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #2f3136;
+  --md-on-secondary-container: #ffffff;
+
+  /* ── Tertiary ── */
+  --md-tertiary: #d8dce2;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #2a2b32;
+  --md-on-tertiary-container: #ffffff;
+
+  /* ── Error ── */
+  --md-error: #ef4444;
+  --md-on-error: #ffffff;
+  --md-error-container: rgba(239, 68, 68, 0.12);
+  --md-on-error-container: #ef4444;
+
+  /* ── Surfaces (dark-first) ── */
+  --md-surface: #212121;
+  --md-surface-dim: #171717;
+  --md-surface-bright: #2a2a2a;
+  --md-on-surface: #ffffff;
+  --md-on-surface-variant: #d8dce2;
+  --md-inverse-surface: #ffffff;
+  --md-inverse-on-surface: #212121;
+  --md-surface-tint: #ffffff;
+
+  /* ── Surface Containers ── */
+  --md-surface-container-lowest: #171717;
+  --md-surface-container-low: #1e1e1e;
+  --md-surface-container: #262626;
+  --md-surface-container-high: #2a2a2a;
+  --md-surface-container-highest: #303030;
+
+  /* ── Outline ── */
+  --md-outline: #444654;
+  --md-outline-variant: #2f3136;
+
+  /* ── Status Colors ── */
+  --md-success: #ffffff;
+  --md-success-container: rgba(255, 255, 255, 0.08);
+  --md-on-success-container: #ffffff;
+  --md-warning: #f59e0b;
+  --md-warning-container: rgba(245, 158, 11, 0.10);
+  --md-on-warning-container: #f59e0b;
+  --md-info: #d8dce2;
+  --md-info-container: rgba(142, 145, 151, 0.10);
+  --md-on-info-container: #ffffff;
+
+  /* ── State Layer Opacities ── */
+  --md-state-hover: 0.06;
+  --md-state-focus: 0.10;
+  --md-state-pressed: 0.10;
+  --md-state-dragged: 0.14;
+
+  /* ── Typography ── */
+  --md-font-plain: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --md-font-brand: 'Inter', sans-serif;
+
+  /* ── Type Scale (Fluid) ── */
+  --md-display-large: clamp(2.5rem, 5vw, 3.5625rem);
+  --md-display-medium: clamp(2rem, 4vw, 2.8125rem);
+  --md-display-small: clamp(1.75rem, 3.5vw, 2.25rem);
+  --md-headline-large: clamp(1.5rem, 3vw, 2rem);
+  --md-headline-medium: clamp(1.375rem, 2.5vw, 1.75rem);
+  --md-headline-small: clamp(1.25rem, 2vw, 1.5rem);
+  --md-title-large: clamp(1.125rem, 1.8vw, 1.375rem);
+  --md-title-medium: clamp(1rem, 1.5vw, 1.125rem);
+  --md-title-small: clamp(0.875rem, 1.2vw, 1rem);
+  --md-body-large: clamp(1rem, 1.2vw, 1.125rem);
+  --md-body-medium: clamp(0.875rem, 1vw, 1rem);
+  --md-body-small: clamp(0.75rem, 0.9vw, 0.875rem);
+  --md-label-large: clamp(0.875rem, 1vw, 1rem);
+  --md-label-medium: clamp(0.75rem, 0.9vw, 0.875rem);
+  --md-label-small: clamp(0.6875rem, 0.8vw, 0.75rem);
+
+  /* ── Font Weights ── */
+  --md-weight-regular: 400;
+  --md-weight-medium: 500;
+  --md-weight-semibold: 600;
+  --md-weight-bold: 700;
+
+  /* ── Line Heights ── */
+  --md-lh-tight: 1.2;
+  --md-lh-normal: 1.5;
+  --md-lh-relaxed: 1.65;
+
+  /* ── Letter Spacing ── */
+  --md-tracking-tight: -0.015em;
+  --md-tracking-normal: 0;
+  --md-tracking-wide: 0;
+  --md-tracking-wider: 0.01em;
+  --md-tracking-widest: 0.02em;
+
+  /* ── Fluid Spacing Scale ── */
+  --md-space-0: 0;
+  --md-space-1: 0.25rem;
+  --md-space-2: 0.5rem;
+  --md-space-3: 0.75rem;
+  --md-space-4: clamp(0.875rem, 1.5vw, 1rem);
+  --md-space-5: clamp(1rem, 2vw, 1.25rem);
+  --md-space-6: clamp(1.25rem, 2.5vw, 1.5rem);
+  --md-space-8: clamp(1.5rem, 3vw, 2rem);
+  --md-space-10: clamp(1.75rem, 4vw, 2.5rem);
+  --md-space-12: clamp(2rem, 5vw, 3rem);
+  --md-space-16: clamp(2.5rem, 6vw, 4rem);
+  --md-space-20: clamp(3rem, 8vw, 5rem);
+  --md-space-24: clamp(4rem, 10vw, 6rem);
+  
+  /* ── Layout Constraints ── */
+  --md-container-max: 1400px;
+  --md-sidebar-width: 250px;
+  --md-topbar-height: 64px;
+
+  /* ── Shape Scale (less rounded = more minimal) ── */
+  --md-shape-none: 0;
+  --md-shape-xs: 4px;
+  --md-shape-sm: 6px;
+  --md-shape-md: 8px;
+  --md-shape-lg: 10px;
+  --md-shape-xl: 14px;
+  --md-shape-full: 9999px;
+
+  /* ── Elevation (subtle) ── */
+  --md-elevation-0: none;
+  --md-elevation-1: 0 1px 3px rgba(0,0,0,0.4);
+  --md-elevation-2: 0 2px 8px rgba(0,0,0,0.5);
+  --md-elevation-3: 0 4px 16px rgba(0,0,0,0.5);
+  --md-elevation-4: 0 8px 24px rgba(0,0,0,0.5);
+  --md-elevation-5: 0 12px 40px rgba(0,0,0,0.6);
+
+  /* ── Motion ── */
+  --md-motion-duration-short1: 50ms;
+  --md-motion-duration-short2: 100ms;
+  --md-motion-duration-short3: 150ms;
+  --md-motion-duration-short4: 200ms;
+  --md-motion-duration-medium1: 200ms;
+  --md-motion-duration-medium2: 250ms;
+  --md-motion-duration-medium3: 300ms;
+  --md-motion-duration-medium4: 350ms;
+  --md-motion-duration-long1: 400ms;
+  --md-motion-duration-long2: 450ms;
+
+  --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-standard-decel: cubic-bezier(0, 0, 0, 1);
+  --md-motion-standard-accel: cubic-bezier(0.3, 0, 1, 1);
+  --md-motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-motion-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Layout ── */
+  --md-sidebar-width: 260px;
+  --md-sidebar-collapsed: 72px;
+  --md-topbar-height: 60px;
+  --md-container-max: 1200px;
+  --md-content-max: 820px;
+
+  /* ── Z-Index ── */
+  --md-z-dropdown: 100;
+  --md-z-sticky: 200;
+  --md-z-appbar: 500;
+  --md-z-nav-drawer: 600;
+  --md-z-modal: 900;
+  --md-z-snackbar: 950;
+  --md-z-loading: 9999;
+
+  /* ═══ Legacy Aliases ═══ */
+  --primary: var(--md-primary);
+  --primary-dark: var(--md-primary-hover);
+  --primary-darker: #c9ccd2;
+  --primary-light: rgba(255, 255, 255, 0.12);
+  --primary-lighter: rgba(255, 255, 255, 0.08);
+  --primary-lightest: rgba(255, 255, 255, 0.05);
+  --primary-glow: rgba(255, 255, 255, 0.08);
+  --primary-glow-strong: rgba(255, 255, 255, 0.14);
+
+  --bg-primary: var(--md-surface);
+  --bg-secondary: var(--md-surface-container-low);
+  --bg-tertiary: var(--md-surface-container);
+  --bg-card: var(--md-surface-container-low);
+  --bg-card-hover: var(--md-surface-container);
+  --bg-hero: var(--md-surface-container-low);
+  --bg-hero-subtle: var(--md-surface-container-lowest);
+
+  --text-primary: var(--md-on-surface);
+  --text-secondary: var(--md-on-surface-variant);
+  --text-tertiary: #a2a7b1;
+  --text-inverse: var(--md-inverse-on-surface);
+  --text-link: var(--md-primary);
+  --text-link-hover: var(--md-primary-hover);
+
+  --border-light: var(--md-outline-variant);
+  --border-medium: var(--md-outline);
+  --border-heavy: var(--md-on-surface-variant);
+  --border-primary: rgba(255, 255, 255, 0.15);
+  --border-primary-strong: rgba(255, 255, 255, 0.25);
+
+  --glass-bg: rgba(33, 33, 33, 0.9);
+  --glass-bg-heavy: rgba(33, 33, 33, 0.97);
+  --glass-border: var(--md-outline-variant);
+  --glass-blur: 16px;
+
+  --success: var(--md-success);
+  --success-light: var(--md-success-container);
+  --error: var(--md-error);
+  --error-light: var(--md-error-container);
+  --warning: var(--md-warning);
+  --warning-light: var(--md-warning-container);
+  --info: var(--md-info);
+  --info-light: var(--md-info-container);
+
+  --font-primary: var(--md-font-plain);
+  --font-accent: var(--md-font-brand);
+
+  --fs-xs: var(--md-body-small);
+  --fs-sm: var(--md-body-medium);
+  --fs-base: var(--md-body-large);
+  --fs-md: var(--md-title-medium);
+  --fs-lg: var(--md-title-large);
+  --fs-xl: var(--md-headline-small);
+  --fs-2xl: var(--md-headline-medium);
+  --fs-3xl: var(--md-headline-large);
+  --fs-4xl: var(--md-display-small);
+  --fs-5xl: var(--md-display-medium);
+
+  --fw-regular: var(--md-weight-regular);
+  --fw-medium: var(--md-weight-medium);
+  --fw-semibold: var(--md-weight-semibold);
+  --fw-bold: var(--md-weight-bold);
+  --fw-extrabold: 800;
+
+  --lh-tight: var(--md-lh-tight);
+  --lh-normal: var(--md-lh-normal);
+  --lh-relaxed: var(--md-lh-relaxed);
+
+  --space-xs: var(--md-space-1);
+  --space-sm: var(--md-space-2);
+  --space-md: var(--md-space-4);
+  --space-lg: var(--md-space-6);
+  --space-xl: var(--md-space-8);
+  --space-2xl: var(--md-space-12);
+  --space-3xl: var(--md-space-16);
+  --space-4xl: var(--md-space-24);
+  --space-5xl: var(--md-space-20);
+
+  --radius-sm: var(--md-shape-sm);
+  --radius-md: var(--md-shape-md);
+  --radius-lg: var(--md-shape-lg);
+  --radius-xl: var(--md-shape-xl);
+  --radius-2xl: var(--md-shape-xl);
+  --radius-full: var(--md-shape-full);
+  --radius-circle: 50%;
+
+  --shadow-xs: var(--md-elevation-0);
+  --shadow-sm: var(--md-elevation-1);
+  --shadow-md: var(--md-elevation-2);
+  --shadow-lg: var(--md-elevation-3);
+  --shadow-xl: var(--md-elevation-4);
+  --shadow-2xl: var(--md-elevation-5);
+  --shadow-glow: 0 0 0 2px rgba(16, 163, 127, 0.2);
+  --shadow-glow-strong: 0 0 0 3px rgba(16, 163, 127, 0.3);
+  --shadow-card: var(--md-elevation-1);
+  --shadow-card-hover: var(--md-elevation-2);
+
+  --transition-fast: var(--md-motion-duration-short3) var(--md-motion-standard);
+  --transition-base: var(--md-motion-duration-medium1) var(--md-motion-standard);
+  --transition-slow: var(--md-motion-duration-medium4) var(--md-motion-standard);
+  --transition-bounce: var(--md-motion-duration-medium4) var(--md-motion-spring);
+
+  --sidebar-width: var(--md-sidebar-width);
+  --sidebar-collapsed: var(--md-sidebar-collapsed);
+  --navbar-height: var(--md-topbar-height);
+  --container-max: var(--md-container-max);
+  --content-max: var(--md-content-max);
+
+  --z-dropdown: var(--md-z-dropdown);
+  --z-sticky: var(--md-z-sticky);
+  --z-navbar: var(--md-z-appbar);
+  --z-sidebar: var(--md-z-nav-drawer);
+  --z-modal: var(--md-z-modal);
+  --z-loading: var(--md-z-loading);
+}
+
+/* ============================================
+   Light Mode Override (user can still toggle)
+   ============================================ */
+
+[data-theme="light"] {
+  --text-tertiary: #9ca3af;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-hero: #f3f4f6;
+  --bg-hero-subtle: #f9fafb;
+  --md-surface: #ffffff;
+  --md-surface-container-lowest: #f5f5f5;
+  --md-surface-container-low: #f0f0f0;
+  --md-surface-container: #e8e8e8;
+  --md-surface-container-high: #e0e0e0;
+  --md-surface-container-highest: #d8d8d8;
+  --md-on-surface: #212121;
+  --md-on-surface-variant: #444654;
+  --md-outline: #c0c0c0;
+  --md-outline-variant: #d8d8d8;
+
+  /* ── Default Chart overrides for Light Mode (when no accent) ── */
+  --chart-1: #0f172a;
+  --chart-2: #334155;
+  --chart-3: #64748b;
+  --chart-4: #94a3b8;
+  --chart-5: #cbd5e1;
+  --chart-wrong: #ef4444;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+
+  /* ── Accent overrides for Light Mode ── */
+  --md-primary: #0f172a;
+  --md-on-primary: #ffffff;
+  --md-primary-container: rgba(15, 23, 42, 0.08);
+  --md-on-primary-container: #0f172a;
+  --md-primary-hover: #1e293b;
+  --md-primary-fixed: rgba(15, 23, 42, 0.12);
+  --md-primary-fixed-dim: rgba(15, 23, 42, 0.06);
+  --md-inverse-primary: #ffffff;
+
+  /* ── Legacy Aliases overrides for Light Mode ── */
+  --primary-dark: #0f172a;
+  --primary-darker: #1e293b;
+  --primary-light: rgba(15, 23, 42, 0.12);
+  --primary-lighter: rgba(15, 23, 42, 0.08);
+  --primary-lightest: rgba(15, 23, 42, 0.05);
+  --primary-glow: rgba(15, 23, 42, 0.08);
+  --primary-glow-strong: rgba(15, 23, 42, 0.14);
+
+  /* ── Status overrides for Light Mode ── */
+  --success: #16a34a;
+  --success-light: rgba(22, 163, 74, 0.1);
+  --warning: #d97706;
+  --warning-light: rgba(217, 119, 6, 0.1);
+  --md-success: #16a34a;
+  --md-warning: #d97706;
+}
+
+/* Fallback for no accent (default theme) */
+:root {
+  --accent:        var(--md-on-surface);
+  --accent-hover:  var(--md-on-surface-variant);
+  --accent-dim:    var(--md-outline);
+  --accent-soft:   rgba(255,255,255,0.06);
+  --accent-softer: rgba(255,255,255,0.03);
+  --accent-glow:   rgba(255,255,255,0.10);
+  --accent-on:     var(--md-surface);
+
+  --chart-1: #ffffff;
+  --chart-2: #d8dce2;
+  --chart-3: #a2a7b1;
+  --chart-4: #6b7280;
+  --chart-5: #4b5563;
+  --chart-wrong: #ef4444;
+  --chart-grid: rgba(255,255,255,0.06);
+}
+
+/* ═══ Accent Themes ═══ */
+
+/* 1. Claude (True Orange) */
+[data-accent="claude"] {
+  --md-primary: #D25F38;
+  --md-primary-hover: #E06C42;
+  --md-primary-container: rgba(210, 95, 56, 0.12);
+  --md-success: #4D9979;
+  --md-error: #E15241;
+}
+[data-theme="light"][data-accent="claude"] {
+  --md-primary: #C45530;
+  --md-primary-hover: #B24422;
+  --md-primary-container: rgba(196, 85, 48, 0.12);
+}
+
+/* 2. ChatGPT (Teal) */
+[data-accent="chatgpt"] {
+  --md-primary: #10A37F;
+  --md-primary-hover: #0E906F;
+  --md-primary-container: rgba(16, 163, 127, 0.12);
+  --md-success: #10A37F;
+  --md-error: #E11D48;
+}
+[data-theme="light"][data-accent="chatgpt"] {
+  --md-primary: #0D8B6C;
+  --md-primary-hover: #0B7359;
+  --md-primary-container: rgba(13, 139, 108, 0.12);
+}
+
+/* 3. Amber Glow */
+[data-accent="amber"] {
+  --md-primary: #F59E0B;
+  --md-primary-hover: #D97706;
+  --md-primary-container: rgba(245, 158, 11, 0.12);
+  --md-success: #10B981;
+  --md-error: #DC2626;
+}
+[data-theme="light"][data-accent="amber"] {
+  --md-primary: #D97706;
+  --md-primary-hover: #B45309;
+  --md-primary-container: rgba(217, 119, 6, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════
+   CLAUDE ACCENT — Deep Integration Tokens
+   These are available globally when data-accent="claude"
+   ═══════════════════════════════════════════════════ */
+
+[data-accent="claude"] {
+  --accent:            #D25F38;
+  --accent-hover:      #E06C42;
+  --accent-dim:        #B54D2A;
+  --accent-soft:       rgba(210, 95, 56, 0.12);
+  --accent-softer:     rgba(210, 95, 56, 0.06);
+  --accent-glow:       rgba(210, 95, 56, 0.25);
+  --accent-on:         #ffffff;
+
+  --chart-1: #D25F38;
+  --chart-2: #E08955;
+  --chart-3: #E8A87C;
+  --chart-4: #4D9979;
+  --chart-5: #A8C5B5;
+  --chart-wrong: #E15241;
+  --chart-grid: rgba(210, 95, 56, 0.08);
+
+  --md-primary: #D25F38;
+  --md-primary-hover: #E06C42;
+  --md-primary-container: rgba(210, 95, 56, 0.12);
+  --md-on-primary: #ffffff;
+  --md-success: #4D9979;
+  --md-error: #E15241;
+}
+
+[data-theme="light"][data-accent="claude"] {
+  --accent:            #C45530;
+  --accent-hover:      #B24422;
+  --accent-soft:       rgba(196, 85, 48, 0.10);
+  --accent-softer:     rgba(196, 85, 48, 0.05);
+  --accent-glow:       rgba(196, 85, 48, 0.20);
+
+  --chart-1: #C45530;
+  --chart-2: #D25F38;
+  --chart-3: #E08955;
+  --chart-4: #3D8B6A;
+  --chart-wrong: #DC2626;
+  --chart-grid: rgba(196, 85, 48, 0.08);
+
+  --md-primary: #C45530;
+  --md-primary-hover: #B24422;
+  --md-primary-container: rgba(196, 85, 48, 0.12);
+}
+
+
+/* ═══ BOOTSTRAP OVERRIDES — Override Bootstrap CSS variables at :root ═══ */
+/* This is the correct way: override --bs-primary so ALL Bootstrap components inherit our Claude orange */
+:root {
+  --bs-primary:          #D25F38;
+  --bs-primary-rgb:      210, 95, 56;
+  --bs-link-color:       #D25F38;
+  --bs-link-color-rgb:   210, 95, 56;
+  --bs-link-hover-color: #E06C42;
+}
+
+/* Extra safety — class-level overrides for Bootstrap utility classes */
+.btn-primary {
+  background-color: var(--md-primary) !important;
+  border-color:     var(--md-primary) !important;
+  color:            #ffffff !important;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background-color: var(--md-primary-hover) !important;
+  border-color:     var(--md-primary-hover) !important;
+  color:            #ffffff !important;
+}
+.text-primary  { color: var(--md-primary) !important; }
+.bg-primary    { background-color: var(--md-primary) !important; color: #ffffff !important; }
+.border-primary { border-color: var(--md-primary) !important; }
+
+/* Badge overrides — Bootstrap badges with bg-light used in assignment cards */
+.badge.bg-light {
+  background-color: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+}
+
+/* Study materials card overrides */
+.material-card .card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+.material-card .card-title,
+.material-card h5, .material-card h6 {
+  color: var(--text-primary) !important;
+}
+.material-card .btn-outline-primary {
+  color: var(--md-primary) !important;
+  border-color: var(--md-primary) !important;
+  background: transparent !important;
+}
+.material-card .btn-outline-primary:hover {
+  background: var(--md-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Bootstrap cards — force dark theme */
+.card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+.card-title, .card h5, .card h6 { color: var(--text-primary) !important; }
+.card .text-muted { color: var(--text-secondary) !important; }
+

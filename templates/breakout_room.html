@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <!-- LiveKit SDK -->
+    <script defer src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.6/dist/livekit-client.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/breakout_room.css') }}?v=14.0">
+</head>
+<body>
+
+    <div class="zoom-dropdown" id="reaction-menu" style="bottom: 75px; left: 160px; min-width: 260px;">
+        <div style="font-size: 0.8rem; color: #888; text-transform: uppercase; font-weight: 600; padding: 0 var(--space-md); margin-bottom: 8px;">Reactions</div>
+        <div class="reaction-row">
+            <span data-action="sendReaction" data-emoji="👏">👏</span>
+            <span data-action="sendReaction" data-emoji="👍">👍</span>
+            <span data-action="sendReaction" data-emoji="😂">😂</span>
+            <span data-action="sendReaction" data-emoji="😮">😮</span>
+            <span data-action="sendReaction" data-emoji="❤️">❤️</span>
+            <span data-action="sendReaction" data-emoji="🎉">🎉</span>
+        </div>
+        <div class="reaction-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="special-btn" data-action="sendReaction" data-emoji="✅"><i class="fas fa-check-circle" style="color:#23d959"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="❌"><i class="fas fa-times-circle" style="color:#e02828"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="⏪"><i class="fas fa-backward" style="color:#8ab4f8"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="⏩"><i class="fas fa-forward" style="color:#8ab4f8"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="☕"><i class="fas fa-mug-hot" style="color:#ccc"></i></div>
+        </div>
+        <div class="zoom-dropdown-divider"></div>
+        <div class="zoom-dropdown-item" id="item-raise-hand" data-action="toggleRaiseHand" style="justify-content: center; background: rgba(10, 132, 255, 0.1); border-radius: 8px; margin: 0 var(--space-md); color: var(--brand-blue); font-weight: bold; cursor: pointer;">
+            <i class="fas fa-hand" style="margin-right: 6px;"></i> <span>Raise Hand</span>
+        </div>
+        <div class="zoom-dropdown-item" id="item-brb" data-action="toggleBRB" style="justify-content: center; background: rgba(255, 255, 255, 0.05); border-radius: 8px; margin: 8px var(--space-md) 0 var(--space-md); color: #ccc; cursor: pointer;">
+            <i class="fas fa-hourglass-half" style="margin-right: 6px;"></i> <span>Be Right Back</span>
+        </div>
+    </div>
+
+    <div class="zoom-dropdown" id="view-menu" style="top: 40px; right: 16px;">
+        <div class="zoom-dropdown-item" data-action="setView" data-view="speaker"><span style="display:flex; align-items:center; gap:8px;"><i class="fas fa-user" style="font-size:0.7rem;"></i> Speaker View</span> <i class="fas fa-border-all" style="color:#aaa;"></i></div>
+        <div class="zoom-dropdown-item" id="gallery-view-menu-item" data-action="setView" data-view="gallery"><span style="display:flex; align-items:center; gap:8px;">Gallery View</span> <i class="fas fa-th" style="color:#aaa;"></i></div>
+        <div class="zoom-dropdown-divider"></div>
+        <div class="zoom-dropdown-item"><span style="display:flex; align-items:center; gap:8px;">Sort Gallery By</span> <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></div>
+        <div class="zoom-dropdown-divider"></div>
+        <div class="zoom-dropdown-item" data-action="toggleFullscreen">Fullscreen</div>
+    </div>
+
+    <div class="zoom-dropdown" id="audio-menu" style="bottom: 75px; left: 16px; min-width: 240px;">
+        <div class="zoom-dropdown-title">Select Microphone</div>
+        <div id="audio-devices-list"></div>
+    </div>
+
+    <div class="zoom-dropdown" id="video-menu" style="bottom: 75px; left: 90px; min-width: 240px;">
+        <div class="zoom-dropdown-title">Select Camera</div>
+        <div id="video-devices-list"></div>
+    </div>
+
+    <div class="zoom-dropdown" id="more-menu" style="bottom: 75px; right: 16px;">
+        <!-- Unified More Menu -->
+        <div class="zoom-dropdown-item" id="btn-ai-coach-more" data-action="aiCoach">
+            <span style="display:flex; align-items:center; gap:8px;"><i class="fas fa-brain"></i> <span class="ai-text">Ask AI Coach</span></span>
+        </div>
+        
+        <div class="zoom-dropdown-item" data-action="toggleReactions">
+            <span style="display:flex; align-items:center; gap:8px;"><i class="far fa-heart"></i> Reactions</span>
+        </div>
+        
+        <div class="zoom-dropdown-item" id="btn-share" data-action="shareScreen">
+            <span style="display:flex; align-items:center; gap:8px;"><i class="fas fa-arrow-up-from-bracket"></i> Share Screen</span>
+        </div>
+        
+        <div class="zoom-dropdown-item" id="mobile-host-tools-item" data-action="openHostTools" style="display: none;">
+            <span style="display:flex; align-items:center; gap:8px;"><i class="fas fa-shield-halved"></i> Host Tools</span>
+        </div>
+
+        <!-- Mobile-only Leave/End buttons (shown in More menu on mobile) -->
+        <div class="zoom-dropdown-divider mobile-only-more-divider"></div>
+        <div class="zoom-dropdown-item mobile-only-more-item" id="mobile-leave-more-btn" data-action="endSession">
+            <span style="display:flex; align-items:center; gap:8px; color: var(--brand-red);"><i class="fas fa-sign-out-alt"></i> Leave Meeting</span>
+        </div>
+        <div class="zoom-dropdown-item mobile-only-more-item" id="mobile-end-more-btn" data-action="confirmEndForAll" style="display: none;">
+            <span style="display:flex; align-items:center; gap:8px; color: var(--brand-red);"><i class="fas fa-stop-circle"></i> End Meeting for All</span>
+        </div>
+
+        <div class="zoom-dropdown-divider"></div>
+        <div class="zoom-dropdown-item" id="whiteboard-menu-item" data-action="openWhiteboard">
+            <span style="display:flex; align-items:center; gap:8px;"><i class="fas fa-chalkboard"></i> Whiteboards</span>
+        </div>
+    </div>
+    
+    <!-- Reaction Tray (Bottom floating on mobile, hover/click on desktop) -->
+    <div id="reaction-tray" class="reaction-tray" style="display: none;">
+        <div class="reaction-row">
+            <span data-action="sendReaction" data-emoji="👏">👏</span>
+            <span data-action="sendReaction" data-emoji="👍">👍</span>
+            <span data-action="sendReaction" data-emoji="😂">😂</span>
+            <span data-action="sendReaction" data-emoji="😮">😮</span>
+            <span data-action="sendReaction" data-emoji="❤️">❤️</span>
+            <span data-action="sendReaction" data-emoji="🎉">🎉</span>
+        </div>
+        <div class="reaction-row" style="margin-top: 12px; border-top: 1px solid var(--md-outline); padding-top: 12px;">
+            <div class="special-btn" data-action="sendReaction" data-emoji="✅"><i class="fas fa-check-circle" style="color:#23d959"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="❌"><i class="fas fa-times-circle" style="color:#e02828"></i></div>
+            <div class="special-btn" data-action="sendReaction" data-emoji="☕"><i class="fas fa-mug-hot" style="color:#ccc"></i></div>
+            <button class="action-btn" style="flex: 2; margin-left: 8px;" data-action="sendReaction" data-emoji="✋">✋ Raise Hand</button>
+        </div>
+    </div>
+
+    <!-- Host Tools Modal -->
+    <div id="host-tools-modal" class="meeting-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 400px; padding: 24px;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin:0; font-size: 1.2rem; font-weight: 600;">Host Tools</h3>
+                <i class="fas fa-times close-modal" data-action="closeOverlay" style="cursor:pointer; color:#888;"></i>
+            </div>
+            <div style="color: #a1a1aa; font-size: 0.9rem; margin-bottom: 20px;">
+                Participant controls (Mute All / Ask All to Unmute) are now available directly inside the Participants drawer.
+            </div>
+            <button data-action="confirmEndForAll" style="width: 100%; padding: 12px; background: var(--zoom-red); color: white; border: none; border-radius: 8px; font-weight:600; cursor: pointer;">End Meeting for All</button>
+        </div>
+    </div>
+    </div>
+
+
+
+    <!-- End Meeting Modal -->
+    <div id="end-meeting-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100%; background: rgba(0,0,0,0.7); z-index: 5000; align-items: center; justify-content: center;">
+        <div style="background: #242424; padding: 24px; border-radius: 12px; border: 1px solid #3d3d3d; text-align: center; max-width: 320px; width: 90%;">
+            <h3 style="margin-top: 0; color: #ccc; font-weight: 500; margin-bottom: 24px;">End Meeting</h3>
+            <button id="btn-end-for-all" data-action="confirmEndForAll" style="width: 100%; padding: 12px; background: #e02828; color: white; border: none; border-radius: 8px; margin-bottom: 12px; cursor: pointer; font-size: 1rem; display: none;">End Meeting for All</button>
+            <button data-action="confirmLeave" style="width: 100%; padding: 12px; background: #3d3d3d; color: white; border: none; border-radius: 8px; margin-bottom: 12px; cursor: pointer; font-size: 1rem;">Leave Meeting</button>
+            <button data-action="closeOverlay" style="width: 100%; padding: 12px; background: transparent; color: #888; border: none; cursor: pointer; font-size: 0.9rem;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Whiteboard Overlay -->
+    <div id="whiteboard-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100%; background: white; z-index: 3000;">
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 12px; z-index: 3010;">
+            <button data-action="clearWhiteboard" style="padding: 8px 16px; background: #e02828; color: white; border: none; border-radius: 4px; cursor: pointer;">Clear</button>
+            <button data-action="closeOverlay" style="padding: 8px 16px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer;">Close Whiteboard</button>
+        </div>
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 3010; background: #f0f0f0; padding: 10px 20px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div class="color-btn" style="background: black;" onclick="window.wbColor = 'black'"></div>
+            <div class="color-btn" style="background: red;" onclick="window.wbColor = 'red'"></div>
+            <div class="color-btn" style="background: var(--zoom-blue);" onclick="window.wbColor = '#0b5cff'"></div>
+            <div class="color-btn" style="background: var(--zoom-green);" onclick="window.wbColor = '#23d959'"></div>
+            <div style="width: 2px; background: #ccc; margin: 0 8px;"></div>
+            <button onclick="window.wbColor = 'white'" style="padding: 4px 12px; border: 1px solid #ccc; background: white; border-radius: 16px; cursor: pointer;">Eraser</button>
+        </div>
+        <canvas id="whiteboard-canvas" style="width: 100%; height: 100%; cursor: crosshair;"></canvas>
+    </div>
+
+    <header class="session-header">
+        <div class="header-left">
+            <button id="btn-mobile-flip" class="mobile-only-header-btn" data-action="flipCamera" title="Switch Camera" style="display: none; background: transparent; border: none; color: var(--zoom-text); font-size: 1.1rem; cursor: pointer; padding: 4px 8px; margin-right: 8px;">
+                <i class="fas fa-camera-rotate"></i>
+            </button>
+            <!-- CHANGE 4: Removed chevron-down arrow and kept only the meeting room ID text -->
+            <div id="meeting-title-container" style="display: flex; align-items: center; gap: 6px;">
+                <span id="meeting-room-id" style="font-weight: 600; color:var(--md-on-surface);">Meeting Room: {{ room_id }}</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <!-- CHANGE 4: Removed clock, security icon -->
+            <span class="desktop-only-view" onclick="toggleDropdown(event, 'view-menu')" style="border: 1px solid #3d3d3d; padding: 2px 8px; border-radius: 4px; display:flex; align-items:center; gap:6px; cursor:pointer;"><i class="fas fa-grip"></i> View</span>
+            <!-- CHANGE 3: mobile-only-leave-btn kept for mobile Leave button -->
+            <button class="mobile-only-leave-btn" data-action="endSession" style="display: none; background: var(--zoom-red); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer;">Leave</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <div id="video-grid-container">
+            <div id="video-grid">
+                <!-- LiveKit remote videos will be injected here -->
+            </div>
+            
+            <div id="zoom-captions"></div>
+        </div>
+
+        <aside class="sidebar" id="right-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-header-title" id="sidebar-title">Meeting Chat</div>
+                <i class="fas fa-times sidebar-header-close" data-action="closeOverlay"></i>
+            </div>
+            
+            <div class="chat-scroll" id="chat-list"></div>
+            <div class="chat-scroll" id="transcript-list" style="display: none;"></div>
+            <div class="chat-scroll" id="people-list" style="display: none;"></div>
+
+            <div class="chat-input-container" id="chat-input-area">
+                <!-- CHANGE 1: Removed "Everyone" option / entire recipient bar since only 1 option existed -->
+                <div class="chat-input-box">
+                    <input type="text" id="chat-msg" placeholder="Type message here..." onkeypress="if(event.key==='Enter') window.sendChat()">
+                    <button data-action="sendChat"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="control-bar">
+        <div class="control-section">
+            <div class="btn-group" id="grp-mic">
+                <button class="control-btn" id="btn-mic" data-action="toggleMic">
+                    <i class="fas fa-microphone"></i>
+                    <span>Mute</span>
+                </button>
+                <button class="caret-btn" data-action="toggleDropdown" data-menu="audio-menu"><i class="fas fa-chevron-up"></i></button>
+            </div>
+            <div class="btn-group" id="grp-video">
+                <button class="control-btn" id="btn-video" data-action="toggleVideo">
+                    <i class="fas fa-video"></i>
+                    <span>Video</span>
+                </button>
+                <button class="caret-btn" data-action="toggleDropdown" data-menu="video-menu"><i class="fas fa-chevron-up"></i></button>
+            </div>
+        </div>
+        
+        <div class="control-center">
+            <div class="btn-group" id="grp-people">
+                <button class="control-btn" id="btn-people" data-action="openDrawer" data-tab="participants">
+                    <div style="position:relative;">
+                        <i class="fas fa-user-group"></i>
+                        <span id="participant-count-badge" style="position:absolute; top:-4px; right:-8px; font-size:0.5rem; background:var(--zoom-panel); padding:1px 4px; border-radius:8px;">1</span>
+                    </div>
+                    <span>Participants</span>
+                </button>
+            </div>
+            <div class="btn-group" id="grp-chat">
+                <button class="control-btn" id="btn-chat" data-action="openDrawer" data-tab="chat" style="position: relative;">
+                    <div id="chat-badge"></div>
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Chat</span>
+                </button>
+            </div>
+            <!-- Unified More button for both desktop and mobile -->
+            <div class="btn-group" id="grp-more">
+                <button class="control-btn" id="btn-more" style="color:var(--text-primary); position: relative;" data-action="toggleDropdown" data-menu="more-menu">
+                    <div id="mobile-more-badge" style="position: absolute; top: 6px; right: 14px; width: 10px; height: 10px; background: var(--zoom-red); border-radius: 50%; display: none; border: 2px solid var(--zoom-bg);"></div>
+                    <i class="fas fa-ellipsis"></i>
+                    <span>More</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="control-section" id="grp-end">
+            <!-- Host sees "End", participants see "Leave" – toggled in JS after connect -->
+            <button class="control-btn end-btn" id="btn-end-leave" data-action="endSession">Leave</button>
+        </div>
+    </footer>
+
+    <script>
+    window.ROOM_ID = "{{ room_id }}";
+    window.LIVEKIT_URL = "{{ livekit_url }}";
+</script>
+<script type="module" src="{{ url_for('static', path='js/breakout_room.js') }}?v=24.0"></script>
+</body>
+</html>

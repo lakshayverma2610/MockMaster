@@ -1,0 +1,296 @@
+{
+  "Semiconductor and Quantum Physics": [
+    "Unit 1: Foundation of classical Physics and Vector Analysis",
+    "Unit 2: Origin of Quantum Theory",
+    "Unit 3: Wave Function and Schrodinger Wave Equation",
+    "Unit 4: Introduction to Semiconductor Physics"
+  ],
+  "Digital Electronics and Computer Organization": [
+    "Unit 1: Number Systems and Codes",
+    "Unit 2: Combinational Logic Design",
+    "Unit 3: Synchronous Sequential Circuit",
+    "Unit 4: Structure of Computers",
+    "Unit 5: Processor and Memory"
+  ],
+  "Applied Linear Algebra": [
+    "Unit 1: Introduction to Matrices",
+    "Unit 2: System of Linear Equations",
+    "Unit 3: Vector Space",
+    "Unit 4: Eigen values and Eigen Vectors",
+    "Unit 5: SVD and PCA"
+  ],
+  "Problem Solving and Critical Thinking": [
+    "Unit 1: Foundations of Problem Solving",
+    "Unit 2: Logical and Analytical Thinking",
+    "Unit 3: Introduction to Algorithms and Flowcharts",
+    "Unit 4: Critical Thinking Skills",
+    "Unit 5: Creative Problem Solving",
+    "Unit 6: Team-based Problem Solving",
+    "Unit 7: Real-World Applications & Computational Thinking"
+  ],
+  "Environmental Studies & Disaster Management": [
+    "Unit 1: Environmental Concerns and Sustainable Resource Management",
+    "Unit 2: Pollution and Its Impact on Environment",
+    "Unit 3: Renewable Energy, Waste Management, and Environmental Policies",
+    "Unit 4: Understanding Disaster, Hazards and Vulnerability",
+    "Unit 5: Disaster Management Mechanism"
+  ],
+  "Professional Communication for Engineers": [
+    "Unit 1: Introduction to Professional Communication",
+    "Unit 2: Oral Communication",
+    "Unit 3: Written Technical Communication",
+    "Unit 4: Team and Interpersonal Communication",
+    "Unit 5: Digital and Visual Communication",
+    "Unit 6: Capstone Communication Project"
+  ],
+  "Foundation of AI and Automation": [
+    "Unit 1: Introduction Artificial Intelligence",
+    "Unit 2: Intelligent Agents and Problem Solving",
+    "Unit 3: Introduction to Robotics and Automation",
+    "Unit 4: Applications of Robotics and Future Trends"
+  ],
+  "Programming in C": [
+    "Unit 1: Computer Fundamentals",
+    "Unit 2: Input-Output",
+    "Unit 3: Arrays",
+    "Unit 4: Functions",
+    "Unit 5: Pointers",
+    "Unit 6: User-defined Data Types"
+  ],
+  "Applied Calculus": [
+    "Unit 1: Single variable Calculus",
+    "Unit 2: Two Variable Calculus",
+    "Unit 3: Minima and Maxima in 2 variables",
+    "Unit 4: Integral calculus",
+    "Unit 5: Applications to Optimization problems"
+  ],
+  "Foundations of Data Science & Engineering": [
+    "Unit 1: Introduction to Data Science",
+    "Unit 2: Data Science Workflow and Data Preparation",
+    "Unit 3: Introduction to Data Engineering Concepts and Storage",
+    "Unit 4: Data Pipelines and Data Governance"
+  ],
+  "Python Programming": [
+    "Unit 1: Introduction to Python Programming",
+    "Unit 2: Python Basics – Expressions and Operators",
+    "Unit 3: Python Data Structures",
+    "Unit 4: Functions, Object-Oriented Programming, and File Handling",
+    "Unit 5: Introduction to NumPy and Data Visualization Using Matplotlib"
+  ],
+  "Data Structures and Algorithms": [
+    "Unit 1: Intro, Arrays, Linked Lists",
+    "Unit 2: Stacks, Queues, Recursion",
+    "Unit 3: Searching and Sorting",
+    "Unit 4: Trees (BST, AVL, B & B+ Trees)",
+    "Unit 5: Graphs (Traversal, MST, Shortest Path)"
+  ],
+  "Venture Ideation": [
+    "Unit 1: Introduction to Innovation and Entrepreneurship",
+    "Unit 2: Problem Identification and Idea Generation",
+    "Unit 3: Design Thinking and Validation",
+    "Unit 4: Business Model and Pitching"
+  ],
+  "Indian Knowledge System": [
+    "Unit 1: Foundations of Indian Knowledge Systems",
+    "Unit 2: Indian Contributions in Mathematics and Astronomy",
+    "Unit 3: Engineering, Technology, and Scientific Heritage",
+    "Unit 4: Architecture, Knowledge Framework, and Linguistics"
+  ],
+  "Foundations of Cloud Computing": [
+    "Unit 1: Introduction to Cloud Computing and Virtualization",
+    "Unit 2: Cloud provider: AWS",
+    "Unit 3: Cloud provider: Microsoft Azure",
+    "Unit 4: Cloud provider: Google Cloud Platform"
+  ],
+  "Database Management Systems": [
+    "Unit 1: Introduction to Database Management Systems",
+    "Unit 2: Relational Data Model and SQL",
+    "Unit 3: Normalization",
+    "Unit 4: Transaction Processing",
+    "Unit 5: Concurrency Control and Recovery"
+  ],
+  "Applied Probability & Statistics": [
+    "Unit 1: Introduction to Probability & Statistics",
+    "Unit 2: Random variables",
+    "Unit 3: Standard probability distributions",
+    "Unit 4: Introduction to Hypothesis Testing",
+    "Unit 5: Hypothesis Testing Continued"
+  ],
+  "Web Development Frameworks": [
+    "Unit 1: Introduction to Web Development",
+    "Unit 2: Web Page Designing",
+    "Unit 3: Java script",
+    "Unit 4: Event Handler",
+    "Unit 5: Ajax and JSON"
+  ],
+  "Operating Systems": [
+    "Unit 1: Introduction to Operating System",
+    "Unit 2: CPU Scheduling",
+    "Unit 3: Concurrent Processes",
+    "Unit 4: Memory Management",
+    "Unit 5: Disk Scheduling"
+  ],
+  "Computer System & Architecture": [
+    "Unit 1: Introduction",
+    "Unit 2: Basic Computer Organization and Design",
+    "Unit 3: Register Transfer and Micro-Operations",
+    "Unit 4: Memory Organisation",
+    "Unit 5: Input / Output"
+  ],
+  "Generative AI for Development": [
+    "Unit 1: Foundations of Generative AI & LLMs",
+    "Unit 2: Prompt Engineering & Basic Application Building",
+    "Unit 3: Retrieval-Augmented Generation (RAG) & Agents",
+    "Unit 4: Capstone Mini Project & Presentation"
+  ],
+  "Advanced Machine Learning & Deployment": [
+    "Unit 1: Introduction to AI in Business",
+    "Unit 2: Data Preprocessing & Feature Engineering",
+    "Unit 3: Regression & Classification Models",
+    "Unit 4: Ensemble Learning & Clustering",
+    "Unit 5: Model Optimization & Neural Networks",
+    "Unit 6: ML Deployment & Case Studies"
+  ],
+  "API Integration and System Design": [
+    "Unit 1: API Fundamentals and Web Communication",
+    "Unit 2: RESTful API Development",
+    "Unit 3: API Authentication and Security",
+    "Unit 4: System Design Fundamentals",
+    "Unit 5: Concurrency Control and Recovery"
+  ],
+  "Software Engineering": [
+    "Unit 1: Introduction",
+    "Unit 2: Software Requirement Specifications (SRS)",
+    "Unit 3: Software Design",
+    "Unit 4: Software Testing",
+    "Unit 5: Software Maintenance and Software Project Management"
+  ],
+  "Introduction to Machine Learning": [
+    "Unit 1: Data-Centric AI Foundations",
+    "Unit 2: Predictive Modeling",
+    "Unit 3: Deep Architectures",
+    "Unit 4: Semantic Intelligence",
+    "Unit 5: Adaptive Agents"
+  ],
+  "Data Communication & Networks": [
+    "Unit 1: Data communication Components",
+    "Unit 2: Data Link Layer Design Issues",
+    "Unit 3: Introduction to Network Layer and Transport Services",
+    "Unit 4: Principles of Network Applications"
+  ],
+  "Formal Languages and Automata Theory": [
+    "Unit 1: Finite Automata and Regular Expressions",
+    "Unit 2: Properties of Regular Sets",
+    "Unit 3: Grammars",
+    "Unit 4: Pushdown Automata",
+    "Unit 5: Turing Machines"
+  ],
+  "Full Stack Development": [
+    "Unit 1: Data Pipelines & Storage Architecture",
+    "Unit 2: Cloud-Native Data Engineering",
+    "Unit 3: Data Applications & Integration",
+    "Unit 4: Deployment, Monitoring & Optimization"
+  ],
+  "Cyber Defense and Forensics": [
+    "Unit 1: Cyber World, Threat Landscape & Real-world Applications",
+    "Unit 2: Ethical Hacking & Penetration Testing",
+    "Unit 3: Database and Application Security",
+    "Unit 4: OS, Network & Cloud Security",
+    "Unit 5: Digital Forensics"
+  ],
+  "Multi-Agent AI & Reinforcement Learning": [
+    "Unit 1: Fundamentals of Reinforcement Learning",
+    "Unit 2: Classical RL Algorithms",
+    "Unit 3: Deep Reinforcement Learning",
+    "Unit 4: Multi-Agent Systems & Game Theory",
+    "Unit 5: Real-World Applications & Deployment"
+  ],
+  "Emerging Technologies": [
+    "Unit 1: Internet of Things",
+    "Unit 2: Blockchain",
+    "Unit 3: Digital Manufacturing",
+    "Unit 4: Trending Technologies"
+  ],
+  "AI Ethics and Project Management": [
+    "Unit 1: Introduction to Ethical & Responsible AI",
+    "Unit 2: Explainability and Interpretability",
+    "Unit 3: Legal, Societal & Global AI Governance",
+    "Unit 4: AI Project Lifecycle & Risk Management",
+    "Unit 5: AI Deployment & Emerging Challenges"
+  ],
+  "Generative AI Architectures": [
+    "Unit 1: Foundations of Generative AI",
+    "Unit 2: Generative Adversarial Networks (GANs)",
+    "Unit 3: Diffusion Models & Transformer-Based Generators",
+    "Unit 4: Multimodal Generative AI",
+    "Unit 5: Ethical AI & Real-World Deployments"
+  ],
+  "Deep Learning": [
+    "Unit 1: Foundations of Deep Learning",
+    "Unit 2: Convolutional Neural Networks (CNNs)",
+    "Unit 3: Advanced CNN & Object Detection",
+    "Unit 4: Generative Models & Vision Transformers",
+    "Unit 5: Deep Learning Model Deployment"
+  ],
+  "Natural Language Processing": [
+    "Unit 1: Introduction to NLP & Text Processing",
+    "Unit 2: Deep Learning for NLP",
+    "Unit 3: Transformers & Large Language Models (LLMs)",
+    "Unit 4: Advanced NLP Applications",
+    "Unit 5: NLP Model Deployment & Ethics"
+  ],
+  "Advance Databases": [
+    "Unit 1: Query Optimization and Indexing",
+    "Unit 2: Database Security and Privacy",
+    "Unit 3: Distributed and Parallel Databases",
+    "Unit 4: Data Warehousing and OLAP",
+    "Unit 5: Emerging DBMS Technologies"
+  ],
+  "LLM Engineering": [
+    "Unit 1: Understanding LLMs — Concepts, Architecture & Ecosystem",
+    "Unit 2: Prompt Engineering & Context Engineering",
+    "Unit 3: Vibe Coding, Low-Code Tools & Rapid LLM Application Building",
+    "Unit 4: Building RAG Systems & LLM Application Pipelines",
+    "Unit 5: Fine-tuning, Agents, Deployment & Responsible AI"
+  ],
+  "Applied Data Science & Analytics": [
+    "Unit 1: Advanced Data Preprocessing & Feature Engineering",
+    "Unit 2: Statistical Analysis & Machine Learning Fundamentals",
+    "Unit 3: Big Data Systems & Distributed Processing",
+    "Unit 4: Data Analytics Applications & Modern Tools"
+  ],
+  "Compiler Design": [
+    "Unit 1: Introduction to Compilers",
+    "Unit 2: Bottom -Up Parsing",
+    "Unit 3: Syntax Directed Translation",
+    "Unit 4: Type Checking",
+    "Unit 5: Code Optimization & Generation"
+  ],
+  "Discrete Structures": [
+    "Unit 1: Set Theory",
+    "Unit 2: Induction And Combinatorics",
+    "Unit 3: Recurrence Relations & Propositional Logic",
+    "Unit 4: Algebraic Structures",
+    "Unit 5: Graph Theory"
+  ],
+  "Design and Analysis of Algorithms": [
+    "Unit 1: Introduction & Recurrence Solving",
+    "Unit 2: Divide and conquer",
+    "Unit 3: Greedy Method",
+    "Unit 4: Dynamic Programming",
+    "Unit 5: Backtracking, NP-Completeness"
+  ],
+  "Object Oriented Programming": [
+    "Unit 1: Java Basics and OOP Concepts",
+    "Unit 2: OOP Principles and Inheritance",
+    "Unit 3: Exception Handling, Multithreading",
+    "Unit 4: Collections, GUI, and Trends"
+  ],
+  "Version Control System": [
+    "Unit 1: Introduction to Version Control System",
+    "Unit 2: Git and GitHub Basics",
+    "Unit 3: Branching and Merging",
+    "Unit 4: Remote Repositories and GitHub",
+    "Unit 5: Git Best Practices"
+  ]
+}

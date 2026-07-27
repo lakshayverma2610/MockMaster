@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interview Practice AI — Practice mock interviews with AI-powered feedback. Ace your next technical, behavioral, or HR interview with personalized practice sessions.">
+  <title>Interview Practice AI — Master Your Interviews with AI</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/loading.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+</head>
+<body>
+
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-brand">
+      <i class="fas fa-robot loading-brand-icon"></i>
+    </div>
+    <div class="loading-text">Mock <span>Interview</span></div>
+    <div class="loading-subtitle">Preparing your experience...</div>
+    <div class="loading-progress">
+      <div class="loading-progress-bar"></div>
+    </div>
+  </div>
+
+  <nav class="navbar-glass" id="navbar">
+    <div class="container d-flex align-items-center justify-content-between w-100">
+      <a href="{{ url_for('index') }}" class="navbar-logo">
+        <i class="fas fa-robot" style="color: var(--primary); font-size: 1.5rem;"></i>
+        Mock <span>Interview</span>
+      </a>
+
+      <ul class="navbar-links d-none d-lg-flex">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="{{ url_for('interview') }}">Interview Practice</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#" class="nav-feedback-link" id="open-feedback"><i class="fas fa-comment-dots"></i> Send Feedback</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="btn-primary-glow btn-sm d-none d-md-inline-flex">Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('auth') }}" class="btn-primary-glow btn-sm d-none d-md-inline-flex">Sign In</a>
+        {% endif %}
+        <button class="hamburger d-lg-none" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#hero">Home</a>
+    <a href="{{ url_for('interview') }}">Interview Practice</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#" class="nav-feedback-link" id="open-feedback-mobile"><i class="fas fa-comment-dots"></i> Send Feedback</a>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="btn-primary-glow btn-sm">Dashboard</a>
+    {% else %}
+        <a href="{{ url_for('auth') }}" class="btn-primary-glow btn-sm" style="margin-top: 1rem;">Sign In</a>
+    {% endif %}
+  </div>
+
+  <section class="hero-section" id="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <div class="badge-pill">
+            <i class="fas fa-sparkles"></i> Powered by Advanced AI
+          </div>
+          <h1>
+            Master Your<br>
+            <span class="highlight">Interviews.</span><br>
+            Ace Every Role.
+          </h1>
+          <p>Practice mock interviews with AI-powered feedback. Get personalized questions, real-time analysis, and track your progress — all in one platform.</p>
+
+          <div class="hero-cta-group">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn-primary-glow btn-lg"><i class="fas fa-rocket"></i> Go to Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('auth') }}" class="btn-primary-glow btn-lg"><i class="fas fa-rocket"></i> Get Started</a>
+            {% endif %}
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="value">10,000+</span><span class="label">Active Users</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="value">95%</span><span class="label">Success Rate</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="value">500+</span><span class="label">Questions</span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 hero-image-wrapper">
+          <div class="hero-image-container">
+            <img src="{{ url_for('static', path='assets/images/dashboard-preview.png') }}" alt="Interview Practice AI Dashboard Preview" class="hero-image">
+            <div class="hero-float-element top-right">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-check-circle float-icon" style="color: var(--success);"></i>
+                <div><div class="float-label">AI Score</div><div class="float-value" style="color: var(--success);">95% Correct</div></div>
+              </div>
+            </div>
+            <div class="hero-float-element bottom-left">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-fire float-icon" style="color: var(--warning);"></i>
+                <div><div class="float-label">Streak</div><div class="float-value">12 Days 🔥</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section section-padding" id="features">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="badge-pill mx-auto mb-3"><i class="fas fa-star"></i> Features</div>
+        <h2>Why Choose <span class="text-gradient">Interview Practice AI?</span></h2>
+        <p>Everything you need to prepare for your next interview, all in one powerful platform.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 reveal delay-1">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-robot"></i></div>
+            <h5>AI-Powered Questions</h5>
+            <p>Get intelligent, contextual questions tailored to your field and experience level.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal delay-2">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h5>Real-time Analytics</h5>
+            <p>Track your performance with detailed charts and data-driven insights.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal delay-3">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+            <h5>Targeted Practice</h5>
+            <p>Focus on specific subjects, topics, and difficulty levels that matter to you.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal delay-4">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-trophy"></i></div>
+            <h5>Performance Tracking</h5>
+            <p>Monitor your streaks, scores, and improvement over time with visual dashboards.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal delay-5">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h5>Mobile Friendly</h5>
+            <p>Practice anywhere, anytime. Fully responsive design that works on all devices.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal delay-6">
+          <div class="card-hover-lift feature-card">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h5>Practice Anytime</h5>
+            <p>No scheduling needed. Start a mock interview session whenever you're ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works-section section-padding" id="how-it-works">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="badge-pill mx-auto mb-3"><i class="fas fa-cogs"></i> How It Works</div>
+        <h2>Get Started in <span class="text-gradient">3 Simple Steps</span></h2>
+        <p>From choosing your subject to reviewing your results — it's that simple.</p>
+      </div>
+      <div class="row g-4 position-relative">
+        <div class="steps-connector d-none d-lg-block"></div>
+        <div class="col-lg-4 reveal delay-1">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon"><i class="fas fa-list-check"></i></div>
+            <h5>Choose Your Subject</h5>
+            <p>Select from JavaScript, Python, React, Data Structures, System Design, and more.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 reveal delay-2">
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon"><i class="fas fa-comments"></i></div>
+            <h5>Answer Questions</h5>
+            <p>Respond to AI-generated questions at your selected difficulty level.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 reveal delay-3">
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
+            <h5>Review Results</h5>
+            <p>Get detailed performance analytics, scoring, and improvement suggestions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section section-padding" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="about-content">
+            <div class="badge-pill mb-3"><i class="fas fa-info-circle"></i> About Us</div>
+            <h2>Built for <span class="text-gradient">Interview Success</span></h2>
+            <p>Interview Practice AI was created with a simple mission: help developers and professionals prepare for interviews with confidence.</p>
+            <p>Our platform combines AI-powered question generation with intuitive performance tracking so you can identify your strengths, address weak spots, and walk into every interview fully prepared.</p>
+            <p>Whether you're a fresh graduate or a seasoned professional looking for your next role — Interview Practice AI gives you the edge you need.</p>
+            <div class="d-flex gap-3 mt-4">
+              <a href="{{ url_for('auth') }}" class="btn-primary-glow"><i class="fas fa-rocket"></i> Start Practicing</a>
+              <a href="#features" class="btn-outline"><i class="fas fa-eye"></i> View Features</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <div class="about-image-wrapper text-center">
+            <div class="card-glass p-4" style="max-width: 460px; margin: 0 auto;">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <h5 style="margin-bottom: 0;">Interview Practice AI</h5>
+                  <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-bottom: 0;">Interview Preparation Platform</p>
+                </div>
+              </div>
+              <div class="row g-3 text-center">
+                <div class="col-4">
+                  <div class="card-hover-lift p-3" style="border-radius: var(--radius-lg);">
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">500+</div>
+                    <small style="color: var(--text-tertiary);">Questions</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="card-hover-lift p-3" style="border-radius: var(--radius-lg);">
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--success);">95%</div>
+                    <small style="color: var(--text-tertiary);">Success</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="card-hover-lift p-3" style="border-radius: var(--radius-lg);">
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--warning);">10K+</div>
+                    <small style="color: var(--text-tertiary);">Users</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="row g-4 justify-content-between align-items-center">
+        <div class="col-lg-6 col-md-6">
+          <div class="footer-brand">
+            <a href="{{ url_for('index') }}" class="navbar-logo">
+              <i class="fas fa-robot" style="color: var(--primary); font-size: 1.3rem;"></i>
+              Mock <span>Interview</span>
+            </a>
+            <p class="mt-2 mb-0">Practice mock interviews with AI-powered feedback and ace your next interview with confidence.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 text-md-end">
+          <ul class="footer-links d-inline-flex flex-wrap gap-4 list-unstyled mb-0">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('interview') }}">Interview Practice</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="{{ url_for('auth') }}">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom mt-4 pt-3 border-top border-secondary-subtle">
+        <p class="mb-0">&copy; 2026 MockMaster AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-robot"></i>
+  </button>
+
+  <div class="feedback-overlay" id="feedback-overlay"></div>
+  <div class="feedback-modal" id="feedback-modal">
+    <button class="feedback-modal-close" id="close-feedback">&times;</button>
+    <div class="feedback-modal-icon">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+    <h4>We'd love to hear from you!</h4>
+    <p>Share your thoughts, suggestions, or report any issues you've encountered</p>
+    <div class="feedback-stars" id="feedback-stars">
+      <span>Rate your experience</span>
+      <div class="stars">
+        <i class="far fa-star" data-star="1"></i>
+        <i class="far fa-star" data-star="2"></i>
+        <i class="far fa-star" data-star="3"></i>
+        <i class="far fa-star" data-star="4"></i>
+        <i class="far fa-star" data-star="5"></i>
+      </div>
+    </div>
+    <textarea class="feedback-textarea" id="feedback-text" placeholder="Share your feedback, suggestions, or report issues..." maxlength="500"></textarea>
+    <div class="feedback-char-count"><span id="char-count">0</span> / 500 characters</div>
+    <button class="btn-primary-glow feedback-submit" id="submit-feedback" style="width: 100%;">
+      <i class="fas fa-paper-plane"></i> Submit Feedback
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', path='js/main.js') }}"></script>
+</body>
+</html>

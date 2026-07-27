@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Setup | MockMaster AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/variables.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <style>
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); }
+    .setup-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 24px; padding: 48px 40px; width: 100%; max-width: 460px; box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+    .setup-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--primary-lightest); border: 1px solid var(--border-light); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 24px; }
+    .setup-input { width: 100%; padding: 13px 16px; background: var(--bg-secondary); border: 2px solid var(--border-light); border-radius: 10px; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 16px; transition: border-color 0.2s; }
+    .setup-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+    .setup-btn { width: 100%; padding: 14px; background: var(--primary); color: var(--md-on-primary); border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+    .setup-btn:hover { transform: translateY(-2px); background: var(--primary-dark); box-shadow: var(--shadow-sm); }
+    .alert-box { padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; margin-bottom: 16px; display: none; }
+    .alert-error   { background: var(--error-light);   color: var(--error); }
+    .alert-success { background: var(--success-light); color: var(--success); }
+  </style>
+</head>
+<body>
+  <div class="setup-card">
+    <div class="setup-icon"><i class="fas fa-crown"></i></div>
+    <h4 class="text-center mb-2">Create Super Admin</h4>
+    <p class="text-center mb-4" style="font-size:0.875rem;color:var(--text-tertiary);">
+      This page works <strong>only once</strong>. Enter the email of a registered account to promote it to admin.
+    </p>
+
+    <div class="alert-box alert-error"   id="err-box"></div>
+    <div class="alert-box alert-success" id="ok-box"></div>
+
+    <label style="font-size:0.8rem;font-weight:600;color:var(--text-primary);margin-bottom:6px;display:block;">Registered Email</label>
+    <input type="email" class="setup-input" id="admin-email" placeholder="e.g. admin@iilm.edu">
+
+    <button class="setup-btn" onclick="doSetup()">
+      <i class="fas fa-crown me-2"></i> Promote to Admin
+    </button>
+
+    <p class="text-center mt-4" style="font-size:0.75rem;color:var(--text-tertiary);">
+      <i class="fas fa-info-circle me-1"></i>
+      You must <a href="/auth">register this account first</a> before using this page.
+    </p>
+  </div>
+
+  <script>
+    async function doSetup() {
+      const email = document.getElementById('admin-email').value.trim();
+      document.getElementById('err-box').style.display = 'none';
+      document.getElementById('ok-box').style.display  = 'none';
+      if (!email) { showErr('Please enter an email address.'); return; }
+      try {
+        const res = await fetch('/api/admin/setup', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('ok-box').textContent = data.message + ' Redirecting to admin panel...';
+          document.getElementById('ok-box').style.display = 'block';
+          setTimeout(() => window.location.href = '/admin', 2000);
+        } else {
+          showErr(data.error);
+        }
+      } catch(e) { showErr('Network error. Is the server running?'); }
+    }
+    function showErr(msg) {
+      const el = document.getElementById('err-box');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

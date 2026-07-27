@@ -1,0 +1,241 @@
+/* ============================================
+   Mock Interview — M3 Base Styles
+   ============================================ */
+
+/* ── Google Fonts Import ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── HTML & Body ── */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--md-font-plain);
+  font-weight: var(--md-weight-regular);
+  font-size: var(--md-body-large);
+  line-height: var(--md-lh-normal);
+  color: var(--md-on-surface);
+  background-color: var(--md-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color var(--md-motion-duration-medium4) var(--md-motion-standard),
+              color var(--md-motion-duration-medium4) var(--md-motion-standard);
+  letter-spacing: var(--md-tracking-normal);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+input, textarea, [contenteditable="true"], [contenteditable], select, pre, code {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+/* ── M3 Type Scale ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--md-font-plain);
+  line-height: var(--md-lh-tight);
+  color: var(--md-on-surface);
+  margin-bottom: var(--md-space-4);
+  letter-spacing: var(--md-tracking-tight);
+}
+
+h1 {
+  font-size: var(--md-display-medium);
+  font-weight: var(--md-weight-bold);
+}
+
+h2 {
+  font-size: var(--md-headline-large);
+  font-weight: var(--md-weight-bold);
+}
+
+h3 {
+  font-size: var(--md-headline-medium);
+  font-weight: var(--md-weight-semibold);
+}
+
+h4 {
+  font-size: var(--md-headline-small);
+  font-weight: var(--md-weight-semibold);
+}
+
+h5 {
+  font-size: var(--md-title-large);
+  font-weight: var(--md-weight-medium);
+}
+
+h6 {
+  font-size: var(--md-title-medium);
+  font-weight: var(--md-weight-medium);
+}
+
+p {
+  color: var(--md-on-surface-variant);
+  line-height: var(--md-lh-relaxed);
+  margin-bottom: var(--md-space-4);
+  letter-spacing: var(--md-tracking-wide);
+}
+
+.text-accent {
+  font-family: var(--md-font-brand);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--md-primary) 0%, #6750A4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Links ── */
+a {
+  color: var(--md-primary);
+  text-decoration: none;
+  transition: color var(--md-motion-duration-short3) var(--md-motion-standard);
+  border-radius: var(--md-shape-xs);
+}
+
+a:hover {
+  color: var(--md-primary-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* ── Images ── */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Lists ── */
+ul, ol {
+  list-style: none;
+}
+
+/* ── Buttons ── */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--md-font-plain);
+  font-size: var(--md-label-large);
+  font-weight: var(--md-weight-medium);
+  letter-spacing: var(--md-tracking-wide);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* ── Form Elements ── */
+input, textarea, select {
+  font-family: var(--md-font-plain);
+  font-size: var(--md-body-large);
+  color: var(--md-on-surface);
+  outline: none;
+  border: none;
+  background: transparent;
+  letter-spacing: var(--md-tracking-wide);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--md-outline);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(27, 110, 243, 0.2);
+  color: var(--md-on-surface);
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(173, 198, 255, 0.25);
+}
+
+/* ── Scrollbar (M3 minimal) ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--md-outline-variant);
+  border-radius: var(--md-shape-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-outline);
+}
+
+/* ── Utility Classes ── */
+.section-padding {
+  padding: var(--md-space-20) 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: var(--md-space-12);
+}
+
+.section-heading h2 {
+  margin-bottom: var(--md-space-2);
+}
+
+.section-heading p {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: var(--md-body-large);
+}
+
+.container-custom {
+  max-width: var(--md-container-max);
+  margin: 0 auto;
+  padding: 0 var(--md-space-6);
+}
+
+/* ── Theme Transition ── */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1) !important;
+}
+
+/* ── Focus Ring (M3 Accessibility) ── */
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-shape-xs);
+}

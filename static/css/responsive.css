@@ -1,0 +1,285 @@
+/* ============================================
+   MockMaster AI — Responsive Overrides
+   ============================================ */
+
+/* ---- Extra Large Screens (1400px+) ---- */
+@media (min-width: 1400px) {
+  .hero-section {
+    padding: var(--space-5xl) 0;
+  }
+}
+
+/* ---- Large / Below Desktop (max 1199px) ---- */
+@media (max-width: 1199.98px) {
+  .main-content {
+    padding: var(--space-xl);
+  }
+}
+
+/* ---- Tablet (max 991px) ---- */
+@media (max-width: 991.98px) {
+
+  .hero-section {
+    padding-top: calc(var(--navbar-height) + var(--space-3xl));
+  }
+
+  .hero-image-wrapper {
+    margin-top: var(--space-2xl);
+  }
+
+  /* Navbar */
+  .navbar-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobile nav overlay */
+  .mobile-nav {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--glass-bg-heavy);
+    backdrop-filter: blur(var(--glass-blur));
+    z-index: var(--z-navbar);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .mobile-nav.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav a {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+  }
+
+  /* Dashboard sidebar slides off-screen, hamburger reveals it */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1050 !important;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: var(--space-lg);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  /* Show hamburger toggle button in dashboard top-bar */
+  .sidebar-toggle {
+    display: flex !important;
+    margin-right: 12px;
+  }
+
+  /* Feature cards */
+  .features-grid .col-lg-4 {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Stats */
+  .stats-row .col-lg-3 {
+    margin-bottom: var(--space-md);
+  }
+}
+
+/* ---- Small Tablet / Phablet (max 767px) ---- */
+@media (max-width: 767.98px) {
+  .section-padding {
+    padding: var(--space-3xl) 0;
+  }
+
+  .hero-content p {
+    font-size: var(--fs-base);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn-primary-glow,
+  .hero-cta-group .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  /* Dashboard top bar */
+  .top-bar {
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  .top-bar-search {
+    width: 100%;
+  }
+
+  /* Charts */
+  .chart-container {
+    height: 250px !important;
+  }
+
+  /* Footer */
+  .footer-columns {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  /* Auth */
+  .auth-container {
+    padding: var(--space-lg);
+  }
+
+  /* Back to top */
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: var(--fs-md);
+  }
+
+  /* How it works steps */
+  .steps-connector {
+    display: none;
+  }
+}
+
+/* ---- Mobile (max 576px) ---- */
+@media (max-width: 576px) {
+  .container-custom {
+    padding: 0 var(--space-md);
+  }
+
+  .navbar-glass {
+    padding: 0 var(--space-md);
+  }
+
+  .section-padding {
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--navbar-height) + var(--space-xl));
+  }
+
+  .card-hover-lift,
+  .card-glass {
+    padding: var(--space-lg);
+  }
+
+  .stat-card {
+    padding: var(--space-lg);
+  }
+
+  /* Auth page */
+  .auth-card {
+    margin: var(--space-md);
+    padding: var(--space-xl);
+  }
+
+  .auth-decorative {
+    display: none;
+  }
+
+  /* Interview form */
+  .interview-form-card {
+    padding: var(--space-lg);
+  }
+
+  /* Settings */
+  .avatar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Top bar: keep it one row with hamburger + title on left, actions on right */
+  .top-bar {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .top-bar h4 {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+  }
+
+  /* Dashboard stat grid: 2 columns on phone */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px;
+  }
+
+  /* Chart cards stack */
+  .charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .chart-container {
+    height: 200px !important;
+  }
+
+  /* Reduce padding on main content */
+  .main-content {
+    padding: 12px !important;
+  }
+
+  /* Welcome banner smaller */
+  .welcome-banner h3 {
+    font-size: 1.1rem;
+  }
+  .welcome-banner p {
+    font-size: 0.8rem;
+  }
+
+  /* Profile complete page */
+  .profile-card {
+    margin: 20px auto !important;
+    padding: 20px !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "difficulty_instructions": {
+        "easy": "Ask a simple, beginner-friendly question focusing on basic definitions or fundamental concepts.",
+        "medium": "Ask an intermediate-level question that requires understanding of how concepts work together or practical application.",
+        "hard": "Ask an advanced, expert-level question involving edge cases, optimization, system design, or deep technical analysis."
+    },
+    "perspectives": [
+        "ask for a 1-sentence definition",
+        "ask about a specific syntax detail",
+        "ask about a real-world use case",
+        "ask to compare it with a similar concept",
+        "ask about a common error or edge case",
+        "ask about the time complexity",
+        "ask why we use this instead of an alternative",
+        "ask about the underlying logic"
+    ]
+}

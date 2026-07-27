@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interview Practice AI Interview Stats — Review your past interview sessions, questions, answers, and scores.">
+  <title>Interview Practice AI — Interview Stats</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/interview_stats.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="{{ url_for('index') }}" class="sidebar-logo">
+        <i class="fas fa-robot"></i> Mock Master
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('dashboard') }}" class="sidebar-nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="{{ url_for('interview') }}" class="sidebar-nav-item"><i class="fas fa-microphone"></i> Interview Practice</a>
+      <a href="/interview_assignment" class="sidebar-nav-item"><i class="fas fa-file-signature"></i> Interview Assignment</a>
+      <a href="/study-materials" class="sidebar-nav-item"><i class="fas fa-book"></i> Study Materials</a>
+
+      <a href="{{ url_for('breakout_dashboard') }}" class="sidebar-nav-item"><i class="fas fa-users"></i> Breakout Learning</a>
+      <a href="{{ url_for('my_breakout_reports') }}" class="sidebar-nav-item"><i class="fas fa-chart-bar"></i> Breakout Reports</a>
+      <a href="{{ url_for('interview_stats') }}" class="sidebar-nav-item active"><i class="fas fa-poll"></i> Interview Stats</a>
+      <a href="{{ url_for('settings') }}" class="sidebar-nav-item"><i class="fas fa-cog"></i> Settings</a>
+      {% if current_user.role == 'admin' %}
+      <div style="height:1px;background:#222;margin:8px 0;"></div>
+      <a href="{{ url_for('admin') }}" class="sidebar-nav-item" style="color:var(--warning);font-weight:700;"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+      {% endif %}
+    </nav>
+
+    <div class="sidebar-user" style="padding: 1.5rem;">
+      <a href="{{ url_for('logout') }}" class="btn-primary-glow w-100 d-flex align-items-center justify-content-center gap-2"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="top-bar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebar-toggle" class="sidebar-hamburger" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h4 style="margin-bottom: 0;"><i class="fas fa-poll"></i>Interview Stats</h4>
+      </div>
+      <div class="top-bar-actions" style="display:flex; align-items:center; gap:8px;">
+        <button class="btn-icon notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <!-- Profile dropdown wrapper -->
+        <div style="position:relative;" id="profile-wrapper">
+          
+          <div id="user-avatar-top" onclick="toggleProfile(event)"
+               style="width:36px;height:36px;border-radius:8px;cursor:pointer;background:var(--bg-secondary);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--text-primary);letter-spacing:0.03em;user-select:none;flex-shrink:0;overflow:hidden;">
+            {% if current_user.avatar_url %}
+              <img src="{{ current_user.avatar_url }}" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
+            {% else %}
+              {% set initials = (current_user.full_name or 'U').split(' ')|map('first')|join('')|upper|truncate(2, true, '') %}
+              {{ initials }}
+            {% endif %}
+          </div>
+          <div id="profile-dropdown" style="display:none;position:absolute;top:44px;right:0;width:220px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:1000;overflow:hidden;">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border-light);">
+              <div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">{{ current_user.full_name or current_user.username }}</div>
+              <div style="font-size:0.75rem;color:var(--text-tertiary);margin-top:2px;">{{ current_user.role | capitalize }}</div>
+            </div>
+            <div style="padding:6px;">
+              <a href="/settings" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--text-secondary);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-gear" style="width:14px;opacity:0.7;"></i> Settings
+              </a>
+              {% if current_user.role == 'admin' %}
+              <a href="/admin" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--warning);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-shield-halved" style="width:14px;opacity:0.7;"></i> Admin Panel
+              </a>
+              {% endif %}
+              <a href="/logout" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:#ef4444;transition:background 0.12s;" onmouseover="this.style.background='rgba(239,68,68,0.08)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-arrow-right-from-bracket" style="width:14px;"></i> Sign out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-page-header">
+      <div class="stats-header-content">
+        <h3>Your Interview History</h3>
+        <p>Review your past sessions, questions, and performance details.</p>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="stats-summary-grid" id="stats-summary">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+        <div class="stat-value" id="summary-sessions">0</div>
+        <div class="stat-label">Total Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+        <div class="stat-value" id="summary-questions">0</div>
+        <div class="stat-label">Questions Answered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-value" id="summary-score">0</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+    </div>
+
+    <!-- Session Cards -->
+    <div class="sessions-list" id="sessions-list">
+      <div class="text-center p-5" style="color: var(--text-tertiary);">
+        <i class="fas fa-spinner fa-spin fa-2x mb-3"></i>
+        <p>Loading your interview history...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', path='js/main.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+      try {
+        const res = await fetch('/api/interview-stats');
+        const sessions = await res.json();
+        const container = document.getElementById('sessions-list');
+
+        // Summary
+        let totalQuestions = 0, totalScore = 0;
+        sessions.forEach(s => { totalQuestions += s.question_count; totalScore += s.total_score; });
+        document.getElementById('summary-sessions').textContent = sessions.length;
+        document.getElementById('summary-questions').textContent = totalQuestions;
+        document.getElementById('summary-score').textContent = totalScore;
+
+        if (sessions.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-inbox fa-3x mb-3" style="color: var(--text-tertiary);"></i>
+              <h5>No Interview Sessions Yet</h5>
+              <p style="color: var(--text-tertiary);">Complete your first mock interview to see your stats here.</p>
+              <a href="/interview" class="btn-primary-glow mt-2"><i class="fas fa-play me-2"></i>Start Interview</a>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = sessions.map((session, idx) => {
+          const correctPercent = session.question_count > 0 ? Math.round((session.correct / session.question_count) * 100) : 0;
+          const performanceClass = correctPercent >= 70 ? 'good' : correctPercent >= 40 ? 'okay' : 'poor';
+
+          const questionsHTML = session.questions.map((q, qi) => {
+            const isCorrect = q.score >= 7;
+            return `
+              <div class="question-detail ${isCorrect ? 'correct' : 'incorrect'}">
+                <div class="question-detail-header">
+                  <span class="q-number">Q${qi + 1}</span>
+                  <span class="q-score ${isCorrect ? 'score-good' : 'score-bad'}">${q.score}/10</span>
+                </div>
+                <div class="question-text"><i class="fas fa-question-circle me-2"></i>${q.question}</div>
+                <div class="answer-row user-answer">
+                  <span class="answer-label"><i class="fas fa-user me-1"></i> Your Answer:</span>
+                  <span class="answer-text">${q.user_answer}</span>
+                </div>
+                <div class="answer-row correct-answer">
+                  <span class="answer-label"><i class="fas fa-check-circle me-1"></i> Correct Answer:</span>
+                  <span class="answer-text">${q.correct_answer}</span>
+                </div>
+                ${q.feedback ? `<div class="feedback-row"><i class="fas fa-robot me-1"></i> ${q.feedback}</div>` : ''}
+              </div>`;
+          }).join('');
+
+          return `
+            <div class="session-card" style="animation-delay: ${idx * 0.08}s">
+              <div class="session-card-header" onclick="this.parentElement.classList.toggle('expanded')">
+                <div class="session-meta">
+                  <div class="session-date"><i class="fas fa-calendar-alt me-2"></i>${session.date_short}</div>
+                  <div class="session-topic">${session.topic}</div>
+                </div>
+                <div class="session-stats-row">
+                  <span class="session-badge difficulty">${session.difficulty}</span>
+                  <span class="session-badge questions"><i class="fas fa-list me-1"></i>${session.question_count} Qs</span>
+                  <span class="session-badge ${performanceClass}"><i class="fas fa-check me-1"></i>${session.correct}/${session.question_count}</span>
+                  <span class="session-badge score"><i class="fas fa-star me-1"></i>${session.total_score} pts</span>
+                </div>
+                <div class="expand-arrow"><i class="fas fa-chevron-down"></i></div>
+              </div>
+              <div class="session-card-body">
+                <div class="session-progress-bar">
+                  <div class="progress-fill ${performanceClass}" style="width: ${correctPercent}%"></div>
+                </div>
+                <div class="progress-label">${correctPercent}% Accuracy</div>
+                <div class="questions-list">${questionsHTML}</div>
+              </div>
+            </div>`;
+        }).join('');
+
+      } catch (err) {
+        console.error('Stats load error:', err);
+        document.getElementById('sessions-list').innerHTML = `
+          <div class="text-center p-4 text-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i>Failed to load stats. Please refresh.
+          </div>`;
+      }
+    });
+  </script>
+</body>
+</html>

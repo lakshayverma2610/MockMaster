@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Onboarding | MockMaster AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+    <style>
+        .onboarding-container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: var(--bg-primary);
+            border-radius: 28px;
+            box-shadow: var(--shadow-2xl);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+        .onboarding-sidebar {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius:8px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--text-tertiary);
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .step.active .step-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+        .step.completed .step-icon {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+        }
+        .step.active .step-label { color: var(--primary); }
+
+        .onboarding-content {
+            padding: 40px;
+            flex-grow: 1;
+        }
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .section-checkbox {
+            display: none;
+        }
+        .section-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .section-checkbox:checked + .section-label {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .topic-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .topic-item input {
+            background: transparent;
+            border: none;
+            width: 100%;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .topic-item input:focus { outline: none; }
+
+        .btn-nav {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="onboarding-container animate-in">
+            <div class="onboarding-sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-1">Welcome, Professor!</h3>
+                    <p class="text-muted small">Let's set up your subjects and units to begin.</p>
+                </div>
+                <div class="step-indicator">
+                    <div class="step active" id="step1-ind">
+                        <div class="step-icon">1</div>
+                        <div class="step-label">Assignment</div>
+                    </div>
+                    <div class="step" id="step2-ind">
+                        <div class="step-icon">2</div>
+                        <div class="step-label">Sections</div>
+                    </div>
+                    <div class="step" id="step3-ind">
+                        <div class="step-icon">3</div>
+                        <div class="step-label">Curriculum</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="onboarding-content">
+                <!-- Step 1: Subject Selection -->
+                <div id="step1" class="onboarding-panel">
+                    <h5 class="mb-4">Select Your Subject</h5>
+                    <div class="form-field mb-4">
+                        <label class="form-label">Search Subject</label>
+                        <select id="subject-select" class="form-select" style="padding: 14px; border-radius: 12px;">
+                            <option value="" disabled selected>Choose a subject...</option>
+                            {% for s in subjects %}
+                            <option value="{{ s.id }}">{{ s.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Semester</label>
+                        <input type="number" id="semester-input" class="form-control" placeholder="e.g. 3" min="1" max="8" style="padding: 14px; border-radius: 12px;">
+                    </div>
+                    <div class="d-flex justify-content-end mt-5">
+                        <button class="btn btn-primary-glow btn-nav" onclick="nextStep(2)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Section Selection -->
+                <div id="step2" class="onboarding-panel hidden">
+                    <h5 class="mb-4">Assigned Sections</h5>
+                    <p class="text-muted small mb-3">Which sections are you teaching this subject to?</p>
+                    <div class="section-grid">
+                        {% for sec in ['A', 'B', 'C', 'D', 'E', 'F', 'G'] %}
+                        <input type="checkbox" id="sec-{{ sec }}" class="section-checkbox" value="{{ sec }}">
+                        <label for="sec-{{ sec }}" class="section-label">{{ sec }}</label>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between mt-5">
+                        <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(1)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button class="btn btn-primary-glow btn-nav" onclick="nextStep(3)">Curriculum <i class="fas fa-arrow-right ms-2"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Unit Configuration -->
+                <div id="step3" class="onboarding-panel hidden">
+                    <h5 class="mb-2">Units in this Subject</h5>
+                    <p class="text-muted small mb-4">You can edit these units or add new ones based on your curriculum.</p>
+                    
+                    <div id="topics-list">
+                        <!-- Topics will load here -->
+                    </div>
+                    
+                    <button class="btn btn-link text-primary fw-bold p-0 mt-2 mb-4" onclick="addTopicRow()">
+                        <i class="fas fa-plus-circle me-1"></i> Add Unit
+                    </button>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(2)"><i class="fas fa-arrow-left me-2"></i> Back</button>
+                        <button class="btn btn-success btn-nav" onclick="finishOnboarding()">Finish Setup <i class="fas fa-check-circle ms-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let subjectsData = {};
+
+        // Prepare initial topics data from server if needed (optional)
+        // Here we'll fetch them when subject is selected
+
+        function nextStep(step) {
+            if (step === 2) {
+                const sid = document.getElementById('subject-select').value;
+                const sem = document.getElementById('semester-input').value;
+                if (!sid || !sem) { alert("Please select a subject and semester."); return; }
+                loadTopics(sid);
+            }
+            if (step === 3) {
+                const checked = document.querySelectorAll('.section-checkbox:checked');
+                if (checked.length === 0) { alert("Please select at least one section."); return; }
+            }
+
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            document.getElementById(`step${currentStep}-ind`).classList.remove('active');
+            document.getElementById(`step${currentStep}-ind`).classList.add('completed');
+            document.getElementById(`step${step}-ind`).classList.add('active');
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            document.getElementById(`step${currentStep}-ind`).classList.remove('active');
+            document.getElementById(`step${step}-ind`).classList.remove('completed');
+            document.getElementById(`step${step}-ind`).classList.add('active');
+            currentStep = step;
+        }
+
+        async function loadTopics(subjectId) {
+            // In a real app, you'd fetch topics for this subject
+            // For now, we'll try to find if we have them or just let user add
+            const container = document.getElementById('topics-list');
+            container.innerHTML = '<div class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading units...</div>';
+            
+            try {
+                // We'll use the existing subjects API if we can, or just start empty
+                const res = await fetch('/api/admin/subjects');
+                const subjects = await res.json();
+                const sub = subjects.find(s => s.id == subjectId);
+                
+                container.innerHTML = '';
+                if (sub && sub.topics && sub.topics.length) {
+                    sub.topics.forEach(t => addTopicRow(t.name));
+                } else {
+                    // Start with 3 empty rows
+                    addTopicRow("Unit 1: ");
+                    addTopicRow("Unit 2: ");
+                    addTopicRow("Unit 3: ");
+                }
+            } catch(e) {
+                container.innerHTML = '';
+                addTopicRow("Unit 1: ");
+            }
+        }
+
+        function addTopicRow(val = '') {
+            const container = document.getElementById('topics-list');
+            const div = document.createElement('div');
+            div.className = 'topic-item';
+            div.innerHTML = `
+                <i class="fas fa-bookmark text-primary"></i>
+                <input type="text" class="topic-input" value="${val}" placeholder="Enter unit name...">
+                <button class="btn btn-sm text-danger" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(div);
+        }
+
+        async function finishOnboarding() {
+            const subject_id = document.getElementById('subject-select').value;
+            const semester = document.getElementById('semester-input').value;
+            const sections = Array.from(document.querySelectorAll('.section-checkbox:checked')).map(cb => cb.value);
+            const topics = Array.from(document.querySelectorAll('.topic-input')).map(i => i.value).filter(v => v.trim() !== '');
+
+            const payload = { subject_id, semester, sections, topics };
+
+            const btn = document.querySelector('#step3 .btn-success');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Finalizing...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/complete-teacher-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    alert(data.error || "Failed to save profile");
+                    btn.disabled = false;
+                    btn.innerHTML = 'Finish Setup <i class="fas fa-check-circle ms-2"></i>';
+                }
+            } catch(e) {
+                alert("Server error");
+                btn.disabled = false;
+            }
+        }
+
+        const savedTheme = localStorage.getItem('mockmaster-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

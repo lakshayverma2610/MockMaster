@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <script>const savedTheme = localStorage.getItem("theme") || "dark"; document.documentElement.setAttribute("data-theme", savedTheme); document.documentElement.setAttribute("data-accent", "claude"); localStorage.setItem("accent", "claude");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MockMaster AI Admin Control Panel — Manage teachers, curriculum, and students.">
+  <title>Admin Panel | MockMaster AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/admin.css') }}">
+</head>
+<body>  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="d-flex align-items-center gap-3">
+        <a href="{{ url_for('index') }}" class="sidebar-logo me-2" style="text-decoration:none;font-weight:600;font-size:1.1rem;color:var(--text-primary);display:flex;align-items:center;gap:10px;">
+          <i class="fas fa-robot" style="color: var(--primary); font-size: 1.3rem;"></i>
+          Mock <span style="font-weight:400;color:var(--text-tertiary);">Interview</span>
+        </a>
+        <div style="width:1px;height:20px;background:var(--border-light);"></div>
+        <h4 class="mb-0" style="font-size:1.1rem;font-weight:600;color:var(--text-primary);"><i class="fas fa-shield-alt me-2"></i>Admin Control Panel</h4>
+      </div>
+      <div class="top-bar-actions" style="display:flex; align-items:center; gap:12px;">
+        <a href="{{ url_for('dashboard') }}" class="btn-text d-flex align-items-center gap-2" style="text-decoration:none;font-weight:500;font-size:0.83rem;color:var(--text-secondary);padding:6px 12px;border-radius:6px;transition:background 0.1s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='none'">
+          <i class="fas fa-arrow-left"></i> Back to Site
+        </a>
+        <button class="btn-icon notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        
+        <!-- Profile dropdown wrapper -->
+        <div style="position:relative;" id="profile-wrapper">
+          
+          {% set initials = (current_user.full_name or 'U').split(' ')|map('first')|join('')|upper|truncate(2, true, '') %}
+          <div id="user-avatar-top" onclick="toggleProfile(event)"
+               style="width:36px;height:36px;border-radius:8px;cursor:pointer;background: var(--bg-secondary);border:2px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--text-primary);letter-spacing:0.03em;user-select:none;flex-shrink:0;">{{ initials }}</div>
+          <div id="profile-dropdown" style="display:none;position:absolute;top:44px;right:0;width:220px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:1000;overflow:hidden;text-align:left;">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border-light);">
+              <div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">{{ current_user.full_name or current_user.username }}</div>
+              <div style="font-size:0.75rem;color:var(--text-tertiary);margin-top:2px;">{{ current_user.role | capitalize }}</div>
+            </div>
+            <div style="padding:6px;">
+              <a href="/settings" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:var(--text-secondary);transition:background 0.12s;" onmouseover="this.style.background='var(--md-surface-container)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-gear" style="width:14px;opacity:0.7;"></i> Settings
+              </a>
+              <a href="/logout" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:0.83rem;color:#ef4444;transition:background 0.12s;" onmouseover="this.style.background='rgba(239,68,68,0.08)'" onmouseout="this.style.background='none'">
+                <i class="fas fa-arrow-right-from-bracket" style="width:14px;"></i> Sign out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip (always visible) -->
+    <div class="admin-stats-strip">
+      <div class="admin-stat-tile blue">
+        <div class="admin-stat-icon blue"><i class="fas fa-user-graduate"></i></div>
+        <div>
+          <div class="admin-stat-value" id="ov-students">—</div>
+          <div class="admin-stat-label">Students</div>
+        </div>
+      </div>
+      <div class="admin-stat-tile green">
+        <div class="admin-stat-icon green"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div>
+          <div class="admin-stat-value" id="ov-teachers">—</div>
+          <div class="admin-stat-label">Teachers</div>
+        </div>
+      </div>
+      <div class="admin-stat-tile orange">
+        <div class="admin-stat-icon orange"><i class="fas fa-book"></i></div>
+        <div>
+          <div class="admin-stat-value" id="ov-subjects">—</div>
+          <div class="admin-stat-label">Subjects</div>
+        </div>
+      </div>
+      <div class="admin-stat-tile purple">
+        <div class="admin-stat-icon purple"><i class="fas fa-microphone"></i></div>
+        <div>
+          <div class="admin-stat-value" id="ov-interviews">—</div>
+          <div class="admin-stat-label">Interviews Done</div>
+        </div>
+      </div>
+      <div class="admin-stat-tile red">
+        <div class="admin-stat-icon red"><i class="fas fa-question-circle"></i></div>
+        <div>
+          <div class="admin-stat-value" id="ov-questions">—</div>
+          <div class="admin-stat-label">Questions Answered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="admin-tabs-nav">
+      <button class="admin-tab-btn active" data-tab="overview">
+        <i class="fas fa-bolt"></i> Overview
+      </button>
+      <button class="admin-tab-btn" data-tab="teachers">
+        <i class="fas fa-chalkboard-teacher"></i> Teachers
+      </button>
+      <button class="admin-tab-btn" data-tab="curriculum">
+        <i class="fas fa-book-open"></i> Curriculum
+      </button>
+      <button class="admin-tab-btn" data-tab="assignments">
+        <i class="fas fa-link"></i> Assignments
+      </button>
+      <button class="admin-tab-btn" data-tab="students">
+        <i class="fas fa-user-graduate"></i> Students
+      </button>
+    </div>
+
+    <!-- ====================== OVERVIEW TAB ====================== -->
+    <div class="admin-tab-panel active" id="tab-overview">
+      <h5 class="mb-4"><i class="fas fa-bolt" style="color:var(--primary);margin-right:8px;"></i>Quick Actions</h5>
+      <div class="quick-actions-grid">
+        <div class="quick-action-card" onclick="quickAddTeacher()">
+          <i class="fas fa-user-plus" style="color:var(--primary);"></i>
+          <span>Add New Teacher</span>
+        </div>
+        <div class="quick-action-card" onclick="quickAddSubject()">
+          <i class="fas fa-plus-circle" style="color:var(--primary);"></i>
+          <span>Add New Subject</span>
+        </div>
+        <div class="quick-action-card" onclick="quickAssign()">
+          <i class="fas fa-link" style="color:var(--primary);"></i>
+          <span>Create Assignment</span>
+        </div>
+      </div>
+
+      <div class="row mt-4 g-3">
+        <div class="col-md-6">
+          <div class="admin-table-wrap">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;">
+              <h6 class="mb-0"><i class="fas fa-cloud-upload-alt" style="color:var(--primary);margin-right:8px;"></i>Study Materials Uploaded</h6>
+              <span class="assignment-chip" id="ov-materials">—</span>
+            </div>
+            <div style="padding:20px;color:var(--text-tertiary);font-size:0.85rem;">
+              PDFs uploaded by teachers that the AI uses to generate interview questions for students.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="admin-table-wrap">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;">
+              <h6 class="mb-0"><i class="fas fa-link" style="color:var(--primary);margin-right:8px;"></i>Active Faculty Assignments</h6>
+              <span class="assignment-chip" id="ov-assignments">—</span>
+            </div>
+            <div style="padding:20px;color:var(--text-tertiary);font-size:0.85rem;">
+              Active teacher-subject-section pairings. Students see unlocked subjects based on these.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== TEACHERS TAB ====================== -->
+    <div class="admin-tab-panel" id="tab-teachers">
+      <div class="panel-header">
+        <h5 class="mb-0"><i class="fas fa-chalkboard-teacher" style="color:var(--primary);margin-right:8px;"></i>Faculty Management</h5>
+        <button class="btn-admin-add" onclick="openModal('modal-add-teacher'); clearModalError('teacher-modal-err'); document.getElementById('add-teacher-name').value=''; document.getElementById('add-teacher-email').value=''; document.getElementById('add-teacher-pw').value='';">
+          <i class="fas fa-plus"></i> Add Teacher
+        </button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name &amp; Email</th>
+              <th>Current Assignments</th>
+              <th style="width: 200px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="teachers-tbody">
+            <tr><td colspan="4" class="text-center p-4" style="color:var(--text-tertiary);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====================== CURRICULUM TAB ====================== -->
+    <div class="admin-tab-panel" id="tab-curriculum">
+      <div class="panel-header mb-3">
+        <h5 class="mb-0"><i class="fas fa-book-open" style="color:var(--primary);margin-right:8px;"></i>Curriculum Management</h5>
+      </div>
+      <div class="curriculum-layout">
+        <!-- Left: Subjects -->
+        <div>
+          <div class="curriculum-panel-card">
+            <div class="curriculum-panel-title">
+              <h6><i class="fas fa-book me-2" style="color:var(--primary);"></i>Subjects</h6>
+              <button class="btn-admin-add" style="padding:7px 14px;font-size:0.75rem;" onclick="openModal('modal-add-subject'); clearModalError('subject-modal-err'); document.getElementById('add-subject-name').value='';">
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </div>
+            <ul class="subject-list" id="subjects-list">
+              <div class="curriculum-empty"><p>Loading subjects...</p></div>
+            </ul>
+          </div>
+        </div>
+        <!-- Right: Topics -->
+        <div>
+          <div class="curriculum-panel-card">
+            <div class="curriculum-panel-title">
+              <h6 id="topics-panel-title"><i class="fas fa-list me-2" style="color:var(--primary);"></i>Topics / Units</h6>
+              <button class="btn-admin-add" style="padding:7px 14px;font-size:0.75rem;" onclick="openAddTopicModal()">
+                <i class="fas fa-plus"></i> Add Topic
+              </button>
+            </div>
+            <div id="topics-panel">
+              <div class="curriculum-empty">
+                <i class="fas fa-arrow-left" style="font-size:1.5rem;margin-bottom:10px;display:block;"></i>
+                <p>Select a subject on the left to manage its topics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== ASSIGNMENTS TAB ====================== -->
+    <div class="admin-tab-panel" id="tab-assignments">
+      <div class="panel-header">
+        <h5 class="mb-0"><i class="fas fa-link" style="color:var(--primary);margin-right:8px;"></i>Faculty Assignments</h5>
+        <button class="btn-admin-add" onclick="openAddAssignmentModal()">
+          <i class="fas fa-plus"></i> New Assignment
+        </button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Teacher</th>
+              <th>Subject</th>
+              <th>Semester</th>
+              <th>Section</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assignments-tbody">
+            <tr><td colspan="5" class="text-center p-4" style="color:var(--text-tertiary);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====================== STUDENTS TAB ====================== -->
+    <div class="admin-tab-panel" id="tab-students">
+      <div class="panel-header">
+        <h5 class="mb-0"><i class="fas fa-user-graduate" style="color:var(--primary);margin-right:8px;"></i>Student Roster</h5>
+        <div class="admin-search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="admin-search-input" id="student-search" placeholder="Search by name, email, URN...">
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name & Email</th>
+              <th>URN</th>
+              <th>Section</th>
+              <th>Batch</th>
+              <th>Interviews</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <tr><td colspan="6" class="text-center p-4" style="color:var(--text-tertiary);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end .main-content -->
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ================================================ -->
+  <!-- MODALS -->
+  <!-- ================================================ -->
+
+  <!-- Teacher Assignment Management Modal -->
+  <div class="admin-modal-overlay" id="modal-teacher-assignments">
+    <div class="admin-modal" style="max-width: min(90vw, 560px);">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-cog" style="color:var(--primary);margin-right:8px;"></i>Manage: <span id="teacher-modal-name" style="color:var(--primary);"></span></h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-teacher-assignments')"><i class="fas fa-times"></i></button>
+      </div>
+
+      <!-- Current Assignments List -->
+      <div style="margin-bottom:20px;">
+        <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-tertiary);margin-bottom:10px;">Current Assignments</p>
+        <div id="teacher-assign-list" style="border:1px solid var(--border-light);border-radius:10px;overflow:hidden;min-height:50px;"></div>
+      </div>
+
+      <!-- Add New Assignment Form -->
+      <div style="background:var(--bg-secondary);border-radius:14px;padding:20px;">
+        <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-tertiary);margin-bottom:14px;"><i class="fas fa-plus me-1" style="color:var(--primary);"></i>Add New Assignment</p>
+        <div class="modal-error" id="teacher-assign-err"></div>
+        <div class="form-field">
+          <label>Subject</label>
+          <select class="form-input" id="teacher-assign-subject-sel">
+            <option value="" disabled selected>Select subject...</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-field">
+            <label>Semester</label>
+            <input type="number" class="form-input" id="teacher-assign-semester" placeholder="e.g. 3" min="1" max="8">
+          </div>
+          <div class="form-field">
+            <label>Section</label>
+            <input type="text" class="form-input" id="teacher-assign-section" placeholder="e.g. A">
+          </div>
+        </div>
+        <button class="btn-admin-add" style="width:100%;margin-top:4px;" onclick="addAssignmentForTeacher()">
+          <i class="fas fa-plus"></i> Add This Assignment
+        </button>
+      </div>
+
+      <div class="modal-actions" style="margin-top:16px;">
+        <button class="btn-action primary" style="padding:10px 28px;font-size:0.875rem;margin-left:auto;" onclick="closeModal('modal-teacher-assignments')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Teacher Modal -->
+  <div class="admin-modal-overlay" id="modal-add-teacher">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-user-plus" style="color:var(--primary);margin-right:8px;"></i>Add New Teacher</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-add-teacher')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-error" id="teacher-modal-err"></div>
+      <div class="form-field">
+        <label>Full Name *</label>
+        <input type="text" class="form-input" id="add-teacher-name" placeholder="e.g. Dr. Anita Sharma">
+      </div>
+      <div class="form-field">
+        <label>Email Address *</label>
+        <input type="email" class="form-input" id="add-teacher-email" placeholder="e.g. anita.sharma@iilm.edu">
+      </div>
+      <div class="form-field">
+        <label>Initial Password <span style="color:var(--text-tertiary);font-weight:400;">(default: IILM@2026)</span></label>
+        <input type="text" class="form-input" id="add-teacher-pw" placeholder="Leave blank for default">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-add-teacher')">Cancel</button>
+        <button class="btn-admin-add" onclick="addTeacher()"><i class="fas fa-plus"></i> Add Teacher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div class="admin-modal-overlay" id="modal-reset-pw">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-key" style="color:var(--primary);margin-right:8px;"></i>Reset Password</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-reset-pw')"><i class="fas fa-times"></i></button>
+      </div>
+      <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:16px;">Setting new password for: <strong id="reset-teacher-name-label"></strong></p>
+      <input type="hidden" id="reset-teacher-id">
+      <div class="modal-error" id="reset-modal-err"></div>
+      <div class="form-field">
+        <label>New Password *</label>
+        <input type="text" class="form-input" id="reset-pw-input" placeholder="Minimum 6 characters">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-reset-pw')">Cancel</button>
+        <button class="btn-admin-add" onclick="doResetPassword()"><i class="fas fa-key"></i> Reset Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Subject Modal -->
+  <div class="admin-modal-overlay" id="modal-add-subject">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-book" style="color:var(--primary);margin-right:8px;"></i>Add New Subject</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-add-subject')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-error" id="subject-modal-err"></div>
+      <div class="form-field">
+        <label>Subject Name *</label>
+        <input type="text" class="form-input" id="add-subject-name" placeholder="e.g. Data Structures & Algorithms">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-add-subject')">Cancel</button>
+        <button class="btn-admin-add" onclick="addSubject()"><i class="fas fa-plus"></i> Add Subject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Topic Modal -->
+  <div class="admin-modal-overlay" id="modal-add-topic">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-list" style="color:var(--primary);margin-right:8px;"></i>Add New Topic</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-add-topic')"><i class="fas fa-times"></i></button>
+      </div>
+      <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:16px;">Adding topic to: <strong id="add-topic-subject-label"></strong></p>
+      <div class="modal-error" id="topic-modal-err"></div>
+      <div class="form-field">
+        <label>Topic / Unit Name *</label>
+        <input type="text" class="form-input" id="add-topic-name" placeholder="e.g. Unit 1: Introduction to OOP">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-add-topic')">Cancel</button>
+        <button class="btn-admin-add" onclick="addTopic()"><i class="fas fa-plus"></i> Add Topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Assignment Modal -->
+  <div class="admin-modal-overlay" id="modal-add-assignment">
+    <div class="admin-modal" style="max-width: min(90vw, 520px);">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-link" style="color:var(--primary);margin-right:8px;"></i>New Faculty Assignment</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-add-assignment')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-error" id="assign-modal-err"></div>
+      <div class="form-field">
+        <label>Teacher *</label>
+        <select class="form-input" id="assign-teacher-sel">
+          <option value="" disabled selected>Select teacher...</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Subject *</label>
+        <select class="form-input" id="assign-subject-sel">
+          <option value="" disabled selected>Select subject...</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+        <div class="form-field">
+          <label>Semester *</label>
+          <input type="number" class="form-input" id="assign-semester-input" placeholder="e.g. 3" min="1" max="8">
+        </div>
+        <div class="form-field">
+          <label>Section *</label>
+          <input type="text" class="form-input" id="assign-section-input" placeholder="e.g. A">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-add-assignment')">Cancel</button>
+        <button class="btn-admin-add" onclick="addAssignment()"><i class="fas fa-link"></i> Create Assignment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Subject Modal -->
+  <div class="admin-modal-overlay" id="modal-rename-subject">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-pen" style="color:var(--primary);margin-right:8px;"></i>Rename Subject</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-rename-subject')"><i class="fas fa-times"></i></button>
+      </div>
+      <input type="hidden" id="rename-subject-id">
+      <div class="modal-error" id="rename-subject-err"></div>
+      <div class="form-field">
+        <label>New Subject Name *</label>
+        <input type="text" class="form-input" id="rename-subject-input" placeholder="Enter new name">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-rename-subject')">Cancel</button>
+        <button class="btn-admin-add" onclick="doRenameSubject()"><i class="fas fa-pen"></i> Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Topic Modal -->
+  <div class="admin-modal-overlay" id="modal-rename-topic">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h5><i class="fas fa-pen" style="color:var(--primary);margin-right:8px;"></i>Rename Topic</h5>
+        <button class="modal-close-btn" onclick="closeModal('modal-rename-topic')"><i class="fas fa-times"></i></button>
+      </div>
+      <input type="hidden" id="rename-topic-id">
+      <div class="modal-error" id="rename-topic-err"></div>
+      <div class="form-field">
+        <label>New Topic Name *</label>
+        <input type="text" class="form-input" id="rename-topic-input" placeholder="Enter new name">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action primary" style="padding:10px 22px;font-size:0.875rem;" onclick="closeModal('modal-rename-topic')">Cancel</button>
+        <button class="btn-admin-add" onclick="doRenameTopic()"><i class="fas fa-pen"></i> Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="admin-modal-overlay" id="modal-confirm-delete">
+    <div class="admin-modal confirm-modal" style="max-width: min(90vw, 420px); text-align:center;">
+      <div class="danger-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h5 style="margin-bottom:12px;">Confirm Delete</h5>
+      <p id="confirm-delete-msg" style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:0;"></p>
+      <div class="modal-actions" style="justify-content:center;margin-top:var(--space-xl);">
+        <button class="btn-action primary" style="padding:10px 24px;font-size:0.875rem;" onclick="closeModal('modal-confirm-delete')">Cancel</button>
+        <button class="btn-action danger"  style="padding:10px 24px;font-size:0.875rem;" onclick="doConfirmedDelete()"><i class="fas fa-trash"></i> Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', path='js/main.js') }}"></script>
+  <script src="{{ url_for('static', path='js/admin.js') }}"></script>
+</body>
+</html>

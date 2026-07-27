@@ -1,0 +1,621 @@
+[
+  {
+    "email": "vishwa.prakash@iilm.edu",
+    "name": "Dr. Vishwa Prakash Jha",
+    "assignments": [
+      {
+        "subject": "Applied Calculus",
+        "semester": "2",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Applied Linear Algebra",
+        "semester": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "law.kumar@iilm.edu",
+    "name": "Dr. Law Singh",
+    "assignments": [
+      {
+        "subject": "Foundations of Data Science & Engineering",
+        "semester": "2",
+        "sections": [
+          "B",
+          "C",
+          "F"
+        ]
+      },
+      {
+        "subject": "Generative AI for Development",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Introduction to Machine Learning",
+        "semester": "5",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Advanced Machine Learning & Deployment",
+        "semester": "5",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Natural Language Processing",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Deep Learning",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Multi-Agent AI & Reinforcement Learning",
+        "semester": "7",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "LLM Engineering",
+        "semester": "8",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Generative AI Architectures",
+        "semester": "8",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "vaishali.maheshwari@iilm.edu",
+    "name": "Dr. Vaishali",
+    "assignments": [
+      {
+        "subject": "Environmental Studies & Disaster Management",
+        "semester": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Indian Knowledge System",
+        "semester": "3",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "vikas.jayswal@iilm.edu",
+    "name": "Dr. Vikas Kumar Jayswal",
+    "assignments": [
+      {
+        "subject": "Applied Calculus",
+        "semester": "2",
+        "sections": [
+          "G"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "sonam.lata@iilm.edu",
+    "name": "Dr. Sonam Lata",
+    "assignments": [
+      {
+        "subject": "Python Programming",
+        "semester": "2",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Object Oriented Programming",
+        "semester": "3",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "naved.ahmad@iilm.edu",
+    "name": "Mr. Naved Ahmad",
+    "assignments": [
+      {
+        "subject": "Python Programming",
+        "semester": "2",
+        "sections": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "subject": "Programming in C",
+        "semester": "1",
+        "sections": [
+          "C",
+          "D"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "akshat@iilm.edu",
+    "name": "Dr. Akshat",
+    "assignments": [
+      {
+        "subject": "Data Structures and Algorithms",
+        "semester": "2",
+        "sections": [
+          "B"
+        ]
+      },
+      {
+        "subject": "Design and Analysis of Algorithms",
+        "semester": "3",
+        "sections": [
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "anshita.shukla@iilm.edu",
+    "name": "Ms. Anshita Shukla",
+    "assignments": [
+      {
+        "subject": "Foundations of Data Science & Engineering",
+        "semester": "2",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Foundations of Cloud Computing",
+        "semester": "3",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Web Development Frameworks",
+        "semester": "4",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Software Engineering",
+        "semester": "5",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "subject": "API Integration and System Design",
+        "semester": "5",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Full Stack Development",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Applied Data Science & Analytics",
+        "semester": "7",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "abhishek.toofani@iilm.edu",
+    "name": "Dr. Abhishek Toofani",
+    "assignments": [
+      {
+        "subject": "Problem Solving and Critical Thinking",
+        "semester": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Venture Ideation",
+        "semester": "2",
+        "sections": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      {
+        "subject": "Software Engineering",
+        "semester": "5",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Cyber Defense and Forensics",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "sapna.arora@iilm.edu",
+    "name": "Dr. Sapna Arora",
+    "assignments": [
+      {
+        "subject": "Professional Communication for Engineers",
+        "semester": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Venture Ideation",
+        "semester": "2",
+        "sections": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ]
+      },
+      {
+        "subject": "AI Ethics and Project Management",
+        "semester": "8",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "ishita.tandon@iilm.edu",
+    "name": "Ms. Ishita Tandon",
+    "assignments": [
+      {
+        "subject": "Foundations of Data Science & Engineering",
+        "semester": "2",
+        "sections": [
+          "G"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "mansi.verma@iilm.edu",
+    "name": "Dr. Mansi Verma",
+    "assignments": [
+      {
+        "subject": "Applied Calculus",
+        "semester": "2",
+        "sections": [
+          "C",
+          "D",
+          "E"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "samridhi.singhal@iilm.edu",
+    "name": "Dr. Samridhi Singhal",
+    "assignments": [
+      {
+        "subject": "Data Structures and Algorithms",
+        "semester": "2",
+        "sections": [
+          "A",
+          "E"
+        ]
+      },
+      {
+        "subject": "Data Communication & Networks",
+        "semester": "5",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Cyber Defense and Forensics",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "pallavi.pandey@iilm.edu",
+    "name": "Dr. Pallavi Pandey",
+    "assignments": [
+      {
+        "subject": "Data Structures and Algorithms",
+        "semester": "2",
+        "sections": [
+          "C",
+          "F"
+        ]
+      },
+      {
+        "subject": "Computer System & Architecture",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "subject": "Operating Systems",
+        "semester": "4",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "aarti.tewari@iilm.edu",
+    "name": "Dr. Aarti Tewari",
+    "assignments": [
+      {
+        "subject": "Semiconductor and Quantum Physics",
+        "semester": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "puja.acharya@iilm.edu",
+    "name": "Dr. Puja Acharya",
+    "assignments": [
+      {
+        "subject": "Digital Electronics and Computer Organization",
+        "semester": "1",
+        "sections": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "subject": "Foundation of AI and Automation",
+        "semester": "1",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Emerging Technologies",
+        "semester": "7",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "preeti.mehta@iilm.edu",
+    "name": "Dr. Preeti Mehta",
+    "assignments": [
+      {
+        "subject": "Digital Electronics and Computer Organization",
+        "semester": "1",
+        "sections": [
+          "F",
+          "G"
+        ]
+      },
+      {
+        "subject": "Computer System & Architecture",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "puneet.bawa@iilm.edu",
+    "name": "Dr. Puneet Bawa",
+    "assignments": [
+      {
+        "subject": "Python Programming",
+        "semester": "2",
+        "sections": [
+          "F",
+          "G"
+        ]
+      },
+      {
+        "subject": "Formal Languages and Automata Theory",
+        "semester": "5",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Compiler Design",
+        "semester": "8",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "jayati.tripathi@iilm.edu",
+    "name": "Dr. Jayati Tripathi",
+    "assignments": [
+      {
+        "subject": "Discrete Structures",
+        "semester": "3",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Applied Probability & Statistics",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "subject": "Version Control System",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "pooja.batra@iilm.edu",
+    "name": "Dr. Pooja Batra",
+    "assignments": [
+      {
+        "subject": "Database Management Systems",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "subject": "Advance Databases",
+        "semester": "6",
+        "sections": [
+          "A"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "tanu.gupta@iilm.edu",
+    "name": "Dr. Tanu Gupta",
+    "assignments": [
+      {
+        "subject": "Software Engineering",
+        "semester": "5",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "megha.rana@iilm.edu",
+    "name": "Dr. Megha Rana",
+    "assignments": [
+      {
+        "subject": "Applied Probability & Statistics",
+        "semester": "4",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  {
+    "email": "teacher@iilm.edu",
+    "name": "Test Faculty",
+    "assignments": [
+      {
+        "subject": "Python Programming",
+        "semester": "2",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "subject": "Data Structures and Algorithms",
+        "semester": "2",
+        "sections": [
+          "A"
+        ]
+      },
+      {
+        "subject": "Software Engineering",
+        "semester": "5",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  }
+]

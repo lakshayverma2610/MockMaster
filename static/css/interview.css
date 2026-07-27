@@ -1,0 +1,494 @@
+/* ============================================
+   MockMaster AI — Interview Page (Minimal Dark)
+   ============================================ */
+
+.interview-setup {
+  margin: 0;
+}
+
+/* ---- Form Card ---- */
+.interview-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 640px;
+  margin: 0;
+}
+
+/* ---- Labels ---- */
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-group label i { display: none; }
+
+/* ---- Selects ---- */
+.form-select, select.form-select {
+  width: 100%;
+  padding: 10px 14px;
+  min-height: 44px; /* Minimum touch target */
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 1rem; /* Prevent iOS zoom */
+  color: var(--text-primary);
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-select:focus { border-color: var(--text-tertiary); outline: none; }
+.form-select:disabled, select.form-select:disabled {
+  background: var(--bg-card) !important;
+  color: var(--text-tertiary) !important;
+  border-color: var(--md-outline) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+.form-select option { background: var(--bg-card); color: var(--text-primary); }
+.custom-select-wrapper { position: relative; }
+.custom-select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  font-size: 0.8rem;
+}
+
+/* ---- Difficulty Buttons ---- */
+.difficulty-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: none;
+  padding: 0;
+  border: none;
+}
+
+.difficulty-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.difficulty-btn i { font-size: 0.78rem; opacity: 0.6; }
+
+.difficulty-btn:hover {
+  background: var(--bg-card);
+  border-color: var(--md-outline);
+  color: var(--text-primary);
+}
+
+.difficulty-btn.active {
+  background: var(--md-primary, var(--md-on-surface));
+  color: var(--md-on-primary, var(--md-surface));
+  border-color: var(--text-primary);
+  font-weight: 600;
+}
+
+.difficulty-btn.active i { opacity: 1; }
+
+/* Remove colour override per difficulty */
+.difficulty-btn.active.easy,
+.difficulty-btn.active.medium,
+.difficulty-btn.active.hard {
+  background: var(--md-primary, var(--md-on-surface));
+  color: var(--md-on-primary, var(--md-surface));
+  border-color: var(--text-primary);
+}
+
+/* ---- Range Slider ---- */
+.range-slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--md-outline);
+  border-radius: 2px;
+  outline: none;
+  margin-top: 8px;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--md-primary, var(--md-on-surface));
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.range-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1px solid var(--border-light);
+  margin-left: 8px;
+}
+
+/* ---- Start Button ---- */
+.start-interview-btn {
+  width: 100%;
+  padding: 14px 24px;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--md-primary, var(--md-on-surface));
+  color: var(--md-on-primary, var(--md-surface));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: -0.01em;
+}
+
+.start-interview-btn:hover { background: var(--md-outline); }
+.start-interview-btn:active { transform: scale(0.99); }
+.start-interview-btn i { font-size: 0.8rem; }
+
+/* ---- Interview Loading ---- */
+.interview-loading {
+  display: none;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.interview-loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--md-outline);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.interview-loading h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+/* ---- Active Interview UI ---- */
+.interview-active-ui {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 24px;
+  animation: fade-in 0.3s ease;
+}
+
+.active-status-bar {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--md-surface-container-high);
+  margin-bottom: 20px;
+}
+
+/* ---- Camera ---- */
+.main-camera-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16/9;
+  background: var(--md-surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.main-camera-wrapper video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.main-camera-wrapper canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ---- Violation Overlay ---- */
+#violation-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 68, 68, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-on-surface);
+  font-weight: 700;
+  font-size: 1rem;
+  gap: 8px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+/* ---- Mic ---- */
+.mic-status-ring {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  transition: all 0.25s ease;
+}
+
+.mic-listening {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ---- Feedback ---- */
+.feedback-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  animation: fade-in 0.3s ease;
+}
+
+.score-badge {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.feedback-text {
+  font-style: italic;
+  border-left: 2px solid var(--md-outline);
+  padding-left: 12px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* ---- Tips card ---- */
+.interview-tips-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.interview-tips-card h6 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 14px;
+}
+
+.interview-tips-card h6 i { display: none; }
+
+.interview-tips-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.interview-tips-card ul li {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--md-surface-container-high);
+  line-height: 1.5;
+}
+
+.interview-tips-card ul li:last-child { border-bottom: none; }
+
+/* ---- Utilities ---- */
+.x-small { font-size: 0.72rem; }
+.text-tertiary { color: var(--text-primary); }
+
+/* ---- Tips Overlay (Intro) ---- */
+.tips-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  animation: fade-in 0.4s ease;
+}
+
+.tips-overlay-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 52px 48px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 16px 64px rgba(0,0,0,0.6);
+}
+
+.tips-monochrome-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 24px;
+}
+
+.tips-overlay-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.tips-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-tertiary);
+  margin-bottom: 28px;
+}
+
+.tips-list {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tips-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tips-list li i {
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.continue-btn-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.continue-btn {
+  padding: 14px 40px;
+  background: var(--md-primary, var(--md-on-surface));
+  color: var(--md-on-primary, var(--md-surface));
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  letter-spacing: -0.01em;
+}
+
+.continue-btn:hover {
+  background: var(--md-surface-container-high);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(255,255,255,0.1);
+}
+
+.continue-btn:active {
+  transform: scale(0.98);
+}
+
+.progress { background: var(--bg-card); border-radius: 4px; overflow: hidden; height: 4px; }
+.progress-bar { background: var(--md-primary, var(--md-on-surface)); transition: width 0.4s ease; }
+
+/* ---- Animations ---- */
+@keyframes slide-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Light mode ---- */
+
+
+
+
+
+
+
+
+
+
+
+/* Anti-Cheating */
+body.interview-active { user-select: none; }
+body.interview-active * { user-select: none; }
+
